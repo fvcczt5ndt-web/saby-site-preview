@@ -1,11 +1,18 @@
 /* SABY: vanilla JS, no dependencies.
    All copy comes from en-content.js / ar-content.js; this file renders it,
-   switches language, and drives the four pieces of motion the page uses:
-     1. one entrance for the hero claim and its proof panel
-     2. reveal-on-first-read for each section
-     3. the project screenshot pans while its panel is on screen
-     4. the approach bar fills as the four steps are read
-   Every one of them is skipped under prefers-reduced-motion. */
+   switches language, and drives one motion language shared by the whole page:
+
+     one easing curve (--ease-out), one light direction (--light-x),
+     and a timing hierarchy of micro / short / long.
+
+   The page behaviours it owns:
+     1. reveal-on-first-read for each section
+     2. the header's current-section rule, which tracks the real scroll position
+     3. the ledger: choosing a surface lights the row it belongs to
+     4. the project screenshot pans while its panel is on screen
+     5. the approach bar fills as the four steps are read
+     6. the authored sequence: loaded on approach, paused by a real control
+   Every one of them is skipped or stilled under prefers-reduced-motion. */
 (function () {
   'use strict';
 
@@ -14,7 +21,7 @@
   if (!C) return;
 
   var mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
-  var mqCoarse = matchMedia('(pointer: coarse)');
+  var mqFine = matchMedia('(pointer: fine)');
   var reduce = mqReduce.matches;
   var lang = root.lang === 'ar' ? 'ar' : 'en';
 
@@ -61,33 +68,73 @@
     $('#navLinks').innerHTML = links;
     $('#menuLinks').innerHTML = links;
 
-    /* company: statement paragraphs and the four build tracks */
+    /* the footer index carries every section, including the ones the header
+       has no room for, so no destination on the page is unreachable */
+    var fi = $('#footIndex');
+    if (fi) {
+      fi.innerHTML = t.nav.links.map(function (a) {
+        return '<a href="' + esc(a.href) + '">' + esc(a.text) + '</a>';
+      }).join('') + '<a href="#approach">' + esc(t.nav.approachShort) + '</a>';
+    }
+
+    /* the instrument's legend: the three layers, read from the base up */
+    var lg = $('#legend');
+    if (lg) {
+      lg.innerHTML = t.stack.layers.map(function (x) {
+        return '<li class="legend__row">' +
+               '<span class="legend__t">' + esc(x.t) + '</span>' +
+               '<span class="legend__d">' + esc(x.d) + '</span></li>';
+      }).join('') +
+      '<li class="legend__foot"><span>' + esc(t.stack.foot) + '</span>' +
+      '<span class="legend__hint" id="stackHint"></span></li>';
+    }
+
+    /* the four surfaces, as real buttons over the canvas so the diagram can be
+       reached from the keyboard and read by a screen reader */
+    var sl = $('#stackLabels');
+    if (sl) {
+      sl.removeAttribute('aria-hidden');
+      sl.innerHTML = t.stack.surfaces.map(function (x, i) {
+        return '<button class="tile" type="button" data-tile="' + i + '">' +
+               '<span class="tile__dot" aria-hidden="true"></span>' +
+               '<span class="tile__t">' + esc(x.t) + '</span></button>';
+      }).join('');
+    }
+    /* the affordance is named for the input the visitor actually has */
+    var hint = $('#stackHint');
+    var touch = (navigator.maxTouchPoints || 0) > 0 && !mqFine.matches;
+    if (hint) hint.textContent = touch ? t.stack.hintTouch : t.stack.hint;
+
+    /* company: statement, the ledger of surfaces, and the four tracks */
     $('#companyBody').innerHTML = t.company.body.map(function (p) {
       return '<p>' + esc(p) + '</p>';
     }).join('');
-    $('#tracks').innerHTML = t.company.tracks.map(function (c) {
-      return '<li><h3 class="tracks__t">' + esc(c.t) + '</h3>' +
-             '<p class="tracks__d">' + esc(c.d) + '</p></li>';
-    }).join('');
 
-    /* the hero repeats the four tracks as one line, so the offer is visible
-       without scrolling; same source as the company ledger, never a second list */
-    $('#heroList').innerHTML = t.company.tracks.map(function (c) {
-      return '<li>' + esc(c.t) + '</li>';
-    }).join('');
+    /* one row per surface: its name, what sits under it, and what it is for.
+       the four surfaces are explained here and nowhere else on the page. */
+    var ld = $('#ledgerList');
+    if (ld) {
+      ld.innerHTML = t.company.ledger.map(function (x, i) {
+        var track = t.company.tracks[i] || {};
+        return '<div class="ledger__row" data-row="' + i + '">' +
+               '<dt class="ledger__k">' + esc(x.k) + '</dt>' +
+               '<dd class="ledger__u">' + esc(x.v) + '</dd>' +
+               '<dd class="ledger__d">' + esc(track.d || '') + '</dd></div>';
+      }).join('');
+    }
 
-    /* work: the published project, the notary outline, the site and app index */
+    /* evidence: the published project, the notary outline, the site and app index */
     var f = t.work.featured;
     $('#featureModules').innerHTML = f.modules.map(function (m) {
       return '<li>' + esc(m) + '</li>';
     }).join('');
     var fl = $('#featureLink');
-    fl.href = f.href;
-    $('.proof .link-out').href = f.href;
-    $('.shots__wide .shot__img').alt = f.altWide;
-    $('.shots__phone .shot__img').alt = f.altPhone;
-    $('.shots__detail .shot__img').alt = f.altDetail;
-    $('.proof__img').alt = t.hero.proofAlt;
+    if (fl) fl.href = f.href;
+    var lo = $('.shot__cap .link-out');
+    if (lo) lo.href = f.href;
+    var sw = $('.shots__wide .shot__img'); if (sw) sw.alt = f.altWide;
+    var sp = $('.shots__phone .shot__img'); if (sp) sp.alt = f.altPhone;
+    var sd = $('.shots__detail .shot__img'); if (sd) sd.alt = f.altDetail;
 
     $('#blueprintList').innerHTML = t.work.second.fields.map(function (x) {
       return '<div><dt>' + esc(x.k) + '</dt><dd>' + esc(x.v) + '</dd></div>';
@@ -98,7 +145,7 @@
              '<p class="index__d">' + esc(c.d) + '</p></li>';
     }).join('');
 
-    /* capabilities */
+    /* engineering */
     $('#specs').innerHTML = t.build.groups.map(function (g) {
       return '<div class="spec" data-reveal><h3 class="spec__t">' + esc(g.t) + '</h3><ul>' +
              g.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') +
@@ -118,19 +165,25 @@
     $$('.contact-phone,.menu-phone').forEach(function (a) { a.textContent = t.contact.phone; a.href = tel; });
     $('#mailBtn').href = mail;
 
+    syncReel();
+    wireLedger();
     stagger();
     watchReveals();
     measure();
     onScroll();
+
+    /* the instrument re-derives its light for the new reading direction */
+    var st = $('#stack');
+    if (st) st.dispatchEvent(new CustomEvent('saby:dir'));
   }
 
   /* ------------------------------------------------------- reveal on read */
   var io = null;
   function stagger() {
-    ['.tracks li', '.index li', '.spec', '.steps li'].forEach(function (sel) {
+    ['.index li', '.spec', '.steps li', '.ledger__row'].forEach(function (sel) {
       $$(sel).forEach(function (e, i) { e.style.setProperty('--d', Math.min(i, 5) * 70 + 'ms'); });
     });
-    $$('.hero__say > *').forEach(function (e, i) {
+    $$('.stage__say > *').forEach(function (e, i) {
       e.style.setProperty('--d', (60 + i * 70) + 'ms');
     });
   }
@@ -157,17 +210,33 @@
     items.forEach(function (e) { io.observe(e); });
   }
 
+  /* -------------------------------------------------------------- the ledger
+     choosing a surface marks its row. the four tracks below carry the same
+     four names, so the pairing is the explanation, not a decoration. */
+  function wireLedger() {
+    var rows = $$('.ledger__row');
+    if (!rows.length) return;
+    rows.forEach(function (row, i) {
+      row.addEventListener('pointerenter', function () {
+        rows.forEach(function (r, j) { r.classList.toggle('is-on', i === j); });
+      }, { passive: true });
+      row.addEventListener('pointerleave', function () {
+        rows.forEach(function (r) { r.classList.remove('is-on'); });
+      }, { passive: true });
+    });
+  }
+
   /* ------------------------------------------------- header + scroll state */
-  var head = $('#head'), hero = $('.hero'), menu = $('#menu'), burger = $('#burger');
+  var head = $('#head'), stage = $('.stage'), menu = $('#menu'), burger = $('#burger');
   var navAnchors = [], sections = [], lastY = 0, ticking = false;
-  var heroEnd = 0, headH = 68;
+  var stageEnd = 0, headH = 68;
 
   var railEl = $('.steps-rail'), progEl = $('#stepsProgress'), stepEls = [];
   var shotFrame = null, shotImg = null, shotRange = 0;
 
   function measure() {
     headH = head.offsetHeight || 68;
-    heroEnd = hero.offsetHeight - headH;
+    stageEnd = (stage ? stage.offsetHeight : 600) - headH;
     navAnchors = $$('#navLinks a');
     sections = navAnchors.map(function (a) {
       return document.getElementById(a.getAttribute('href').slice(1));
@@ -191,7 +260,7 @@
   function onScroll() {
     var y = scrollY, vh = innerHeight;
 
-    head.classList.toggle('is-solid', y > heroEnd);
+    head.classList.toggle('is-solid', y > stageEnd);
     head.classList.toggle('is-up', y > lastY && y > vh && !menu.classList.contains('is-open'));
     lastY = y;
 
@@ -216,14 +285,11 @@
         var p = clamp((vh * 0.9 - r.top) / (r.height + vh * 0.7), 0, 1);
         shotImg.style.transform = 'translate3d(0,' + (-shotRange * p).toFixed(1) + 'px,0)';
       } else if (shotImg.style.transform) {
-        /* off screen: park the crop at the top, so the frame is never left empty */
         shotImg.style.transform = '';
       }
     }
 
-    /* the approach bar fills across the four steps, at reading pace:
-       the rail is short and horizontal on wide screens, tall on narrow ones,
-       so the span is whichever of the two is the slower, calmer fill */
+    /* the approach bar fills across the four steps, at reading pace */
     if (railEl && progEl) {
       var rr = railEl.getBoundingClientRect();
       var span = Math.max(rr.height * 0.75, vh * 0.42);
@@ -243,6 +309,95 @@
 
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', function () { measure(); queue(); }, { passive: true });
+
+  /* ------------------------------------------------------ authored sequences
+     Two Remotion films, each rendered in both languages because the labels
+     inside them are part of the drawing. Nothing is fetched until the section
+     is near; the file never carries sound; a real control stops it; and under
+     prefers-reduced-motion it stays a poster that never loads a video at all. */
+  var films = $$('[data-film]').map(function (fig) {
+    return {
+      fig: fig,
+      name: fig.dataset.film,
+      video: $('.film__video', fig),
+      btn: $('.film__btn', fig),
+      loadedFor: null,
+      userPaused: false,
+      near: false
+    };
+  });
+
+  function filmSrc(f, ext) { return 'assets/video/saby-' + f.name + '-' + lang + '.' + ext; }
+
+  function loadFilm(f) {
+    if (!f.video || f.loadedFor === lang) return;
+    f.loadedFor = lang;
+    f.video.pause();
+    while (f.video.firstChild) f.video.removeChild(f.video.firstChild);
+    [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (pair) {
+      var el = document.createElement('source');
+      el.src = filmSrc(f, pair[0]);
+      el.type = pair[1];
+      f.video.appendChild(el);
+    });
+    f.video.load();
+  }
+
+  function syncFilm(f) {
+    if (!f.video || !f.btn) return;
+    var t = C[lang];
+    f.video.poster = filmSrc(f, 'webp');
+    f.btn.hidden = false;
+    var playing = !f.video.paused && !f.video.ended;
+    f.btn.textContent = playing ? t.reel.pause : t.reel.play;
+    f.btn.setAttribute('aria-pressed', String(!playing));
+  }
+
+  function syncReel() {
+    films.forEach(function (f) {
+      syncFilm(f);
+      /* a language switch changes the drawing, so the file is swapped too */
+      if (f.loadedFor && f.loadedFor !== lang) {
+        loadFilm(f);
+        if (!reduce && !f.userPaused && f.near) f.video.play().catch(function () {});
+      }
+    });
+  }
+
+  films.forEach(function (f) {
+    if (!f.video || !f.btn) return;
+    f.btn.addEventListener('click', function () {
+      if (f.video.paused) {
+        loadFilm(f);
+        f.userPaused = false;
+        f.video.play().catch(function () {});
+      } else {
+        f.userPaused = true;
+        f.video.pause();
+      }
+      syncFilm(f);
+    });
+    ['play', 'pause'].forEach(function (ev) {
+      f.video.addEventListener(ev, function () { syncFilm(f); });
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          f.near = en.isIntersecting;
+          if (en.isIntersecting) {
+            if (reduce) { syncFilm(f); return; }
+            loadFilm(f);
+            if (!f.userPaused) f.video.play().catch(function () {});
+          } else if (!f.video.paused) {
+            f.video.pause();
+          }
+        });
+      }, { threshold: 0.25 }).observe(f.video);
+    } else {
+      loadFilm(f);
+    }
+  });
 
   /* ------------------------------------------------------------- the menu */
   var lastFocus = null, menuTimer = 0;
@@ -308,6 +463,13 @@
     watchReveals();
     measure();
     onScroll();
+    films.forEach(function (f) {
+      if (reduce && f.video && !f.video.paused) f.video.pause();
+      else if (!reduce && f.near && !f.userPaused && f.video) {
+        loadFilm(f); f.video.play().catch(function () {});
+      }
+      syncFilm(f);
+    });
   });
 
   render(lang);

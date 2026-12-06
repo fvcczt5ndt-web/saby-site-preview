@@ -5,24 +5,26 @@
  *   - The only product claims about المدير الذكي are ones visible in the
  *     published demo at https://almudeer-demo.vercel.app (module list).
  *   - The notary program is described at category level only.
- *   - *word* marks a phrase rendered in the brand accent.
+ *   - The stack labels are SABY's own architecture, in SABY's own words:
+ *     every one of them is a phrase that already appears in this file.
  */
 window.SABY_CONTENT = window.SABY_CONTENT || {};
 window.SABY_CONTENT.en = {
   lang: 'en',
   dir: 'ltr',
   meta: {
-    title: 'SABY: systems, websites, stores and mobile apps',
-    desc: 'SABY builds digital products for businesses and institutions: management systems, websites, online stores and mobile applications, in Arabic and English.',
+    title: 'SABY: a technology company building every layer',
+    desc: 'SABY is a technology company. We engineer the whole stack: the data model underneath, the rules around it, and every surface on top, from management systems and platforms to websites, stores and mobile apps.',
   },
   nav: {
     label: 'Main navigation',
     links: [
-      { href: '#work', text: 'Work' },
-      { href: '#build', text: 'Capabilities' },
-      { href: '#approach', text: 'Approach' },
+      { href: '#company', text: 'The company' },
+      { href: '#build', text: 'Engineering' },
+      { href: '#work', text: 'Evidence' },
       { href: '#contact', text: 'Contact' },
     ],
+    approachShort: 'Approach',
     cta: 'Start a project',
     langLabel: 'العربية',
     langAria: 'Switch to Arabic',
@@ -34,22 +36,49 @@ window.SABY_CONTENT.en = {
   },
 
   hero: {
-    title: 'We build the systems businesses run on',
-    lead: 'SABY designs and builds management systems, websites, online stores and mobile apps. Arabic-first interfaces, delivered as working software, not a prototype.',
+    title: 'We engineer the layers you run on',
+    lead: 'One engineered core under every surface: systems, platforms, sites, stores, apps.',
     primary: 'Start a project',
-    secondary: 'See the work',
-    proofLabel: 'Published project',
-    proofName: 'al-Mudeer, charity association management',
-    proofCaption: 'Screenshot of the published demo. Sample data.',
-    proofLink: 'Open the demo',
-    proofAlt: 'The registered families screen of the al-Mudeer demo: an Arabic data table of family records with need category, number of children, number of aid payments and totals, above a row of filters.',
+    secondary: 'See the engineering',
+  },
+
+  /* the hero instrument: a diagram of SABY's own delivery stack.
+     read bottom to top, which is the order the work is actually built in. */
+  stack: {
+    label: 'The SABY stack',
+    aria: 'Diagram of the SABY delivery stack: a data model at the base, rules and permissions above it, documents and reports above that, and four surfaces on top: management systems, websites, online stores and mobile applications. Fine conduits carry data from the base up to each surface.',
+    hint: 'Move the pointer to turn the stack',
+    hintTouch: 'Drag to turn the stack',
+    layers: [
+      { t: 'Data model', d: 'Modelled records, one data layer' },
+      { t: 'Rules and permissions', d: 'Who may see it, who may change it' },
+      { t: 'Documents and reports', d: 'What the system has to produce' },
+    ],
+    surfaces: [
+      { t: 'Management systems', s: 'system' },
+      { t: 'Websites', s: 'web' },
+      { t: 'Online stores', s: 'store' },
+      { t: 'Mobile applications', s: 'app' },
+    ],
+    foot: 'Built from the base up, in that order.',
   },
 
   company: {
-    title: 'Software built around how the work actually runs',
+    title: 'The engineering under all of it',
     body: [
       'We build the whole product: the interface people use, the data model underneath it, and the documents and reports that come out of it.',
-      'The work runs from management systems that replace spreadsheets and paper files, to the public sites and stores a business sells through.',
+      'The same engineering stands behind a management system, a public site, a store and a phone app. That is what makes them one system instead of four suppliers.',
+    ],
+    film: {
+      caption: 'Authored sequence, drawn from the same stack: one core feeding each surface in turn.',
+      fallback: 'A silent sequence showing one core feeding each of the four surfaces in turn.',
+    },
+    ledgerLabel: 'What sits under each surface',
+    ledger: [
+      { k: 'Management systems', v: 'Records, permissions, documents and reports' },
+      { k: 'Websites', v: 'Content, structure, and a direct line to the business' },
+      { k: 'Online stores', v: 'Catalogue, cart, checkout, and the back office' },
+      { k: 'Mobile applications', v: 'The same data model as the system behind it' },
     ],
     tracks: [
       { t: 'Management systems', d: 'Internal systems for records, operations, finance and reporting.' },
@@ -59,9 +88,29 @@ window.SABY_CONTENT.en = {
     ],
   },
 
+  build: {
+    title: 'What goes into the work',
+    lead: 'The parts that decide whether a system survives its first year.',
+    groups: [
+      { t: 'Interface', items: ['Arabic-first, right-to-left layouts', 'Bilingual Arabic and English', 'Phone, tablet and desktop', 'Semantic markup, full keyboard operation'] },
+      { t: 'Data', items: ['Modelled records, not scattered sheets', 'Excel and CSV import and export', 'One data layer, so hosting can move without rebuilding the screens'] },
+      { t: 'Output', items: ['Official documents and letters, ready to print', 'Reports and summaries', 'Letterheads, stamps and signatures inside the document'] },
+      { t: 'Operation', items: ['Roles and permissions', 'Deployment, handover and training on the real screens', 'Changes and follow-up after launch'] },
+    ],
+  },
+
+  reel: {
+    title: 'The stack, resolving',
+    lead: 'A record enters at the base and leaves as the screen somebody works in.',
+    caption: 'Authored sequence. The screens in it are captures of the published al-Mudeer demo; the rest is drawn system flow, not a client screenshot.',
+    pause: 'Pause the sequence',
+    play: 'Play the sequence',
+    fallback: 'A silent sequence showing a record moving from the data model up through permissions and documents into the screens people work in.',
+  },
+
   work: {
-    title: 'What we have built, and what we build',
-    lead: 'A published project you can open right now, a program for notary offices, and the four kinds of work we take on.',
+    title: 'The evidence',
+    lead: 'What the stack has produced so far: a published system you can open now, a program for notary offices, and the site, store and app work that runs on the same core.',
 
     featured: {
       name: 'al-Mudeer',
@@ -111,17 +160,6 @@ window.SABY_CONTENT.en = {
       { t: 'Service business websites', d: 'For clinics, offices, contractors and agencies: what you do, the proof that you do it, and a direct way to reach you.' },
       { t: 'Online stores', d: 'Catalogue, cart and checkout, plus the back office the owner has to live in every day.' },
       { t: 'Mobile applications', d: 'Apps for iOS and Android, built against the same data model as the system behind them.' },
-    ],
-  },
-
-  build: {
-    title: 'What goes into the work',
-    lead: 'The parts that decide whether a system survives its first year.',
-    groups: [
-      { t: 'Interface', items: ['Arabic-first, right-to-left layouts', 'Bilingual Arabic and English', 'Phone, tablet and desktop', 'Semantic markup, full keyboard operation'] },
-      { t: 'Data', items: ['Modelled records, not scattered sheets', 'Excel and CSV import and export', 'One data layer, so hosting can move without rebuilding the screens'] },
-      { t: 'Output', items: ['Official documents and letters, ready to print', 'Reports and summaries', 'Letterheads, stamps and signatures inside the document'] },
-      { t: 'Operation', items: ['Roles and permissions', 'Deployment, handover and training on the real screens', 'Changes and follow-up after launch'] },
     ],
   },
 
