@@ -3,129 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SABY — Modern Technology Studio</title>
-<meta name="description" content="">
-<meta name="theme-color" content="#07070c">
+<title>SABY: systems, websites, stores and mobile apps</title>
+<meta name="description" content="SABY builds digital products for businesses and institutions: management systems, websites, online stores and mobile applications, in Arabic and English.">
+<meta name="theme-color" content="#071826">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="assets/img/saby-mark.png" type="image/png">
-<link rel="preload" href="assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
-  /* set language before first paint (no flash); ?lang=ar|en overrides */
+  /* language before first paint: ?lang=ar|en wins, then stored choice, then en */
   (function () {
-    var q = /[?&]lang=(ar|en)/.exec(location.search);
-    var l = q ? q[1] : (localStorage.getItem('saby-lang') || 'en');
-    document.documentElement.lang = l;
-    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-    if (sessionStorage.getItem('saby-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]noloader/.test(location.search)) document.documentElement.classList.add('no-loader');
+    try {
+      var q = /[?&]lang=(ar|en)/.exec(location.search);
+      var l = q ? q[1] : (localStorage.getItem('saby-lang') || 'en');
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+    /* only the script actually in use is preloaded */
+    if (document.documentElement.lang === 'ar') {
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+      l.href = 'assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2';
+      document.head.appendChild(l);
+    }
   })();
 </script>
 </head>
 <body>
-<a class="skip" href="#main" data-t="nav.skip"></a>
+<a class="skip" href="#main" data-t="nav.skip">Skip to content</a>
 
-<!-- loader -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__word" id="loaderWord"></div>
-</div>
-
-<!-- nav -->
-<header class="nav" id="nav">
-  <a class="nav__brand" href="#top" data-a="aria-label:nav.home">
-    <img src="assets/img/saby-mark.png" alt="" width="36" height="36" class="nav__mark">
-    <span class="nav__name">SABY</span>
+<header class="head" id="head">
+  <a class="brand" href="#top" data-a="aria-label:nav.home">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__name">SABY</span>
   </a>
-  <nav class="nav__links" data-a="aria-label:nav.label" id="navLinks"></nav>
-  <div class="nav__right">
+  <nav class="head__nav" id="navLinks" data-a="aria-label:nav.label"></nav>
+  <div class="head__end">
     <button class="lang" id="langBtn" type="button" data-a="aria-label:nav.langAria"><span data-t="nav.langLabel"></span></button>
-    <a class="btn btn--sm btn--ghost nav__cta" href="#contact"><span class="roll"><span data-t="nav.cta"></span><span data-t="nav.cta" aria-hidden="true"></span></span></a>
-    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="sheet" data-a="aria-label:nav.menu"><i></i><i></i></button>
+    <a class="btn btn--solid head__cta" href="#contact" data-t="nav.cta"></a>
+    <button class="menu-btn" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-a="aria-label:nav.menu">
+      <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
   </div>
 </header>
-<div class="sheet" id="sheet" aria-hidden="true">
-  <nav id="sheetLinks"></nav>
-  <a class="btn btn--primary" href="#contact"><span data-t="nav.cta"></span></a>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu__nav" id="menuLinks" data-a="aria-label:nav.label"></nav>
+  <div class="menu__end">
+    <a class="btn btn--solid" href="#contact" data-t="nav.cta"></a>
+    <dl class="menu__lines">
+      <div><dt data-t="contact.emailLabel"></dt><dd><a dir="ltr" class="menu-email" href="mailto:info@nexgen.bh"></a></dd></div>
+      <div><dt data-t="contact.phoneLabel"></dt><dd><a dir="ltr" class="menu-phone" href="tel:+97336600911"></a></dd></div>
+    </dl>
+  </div>
 </div>
 
-<main id="main">
-  <!-- hero -->
-  <section class="hero" id="top" data-hero-interactive>
-    <div class="orbs" aria-hidden="true">
-      <span class="orb orb--a"></span><span class="orb orb--b"></span><span class="orb orb--c"></span>
+<main id="main" tabindex="-1">
+
+  <!-- hero: the claim, and the proof next to it -->
+  <section class="hero on-ink" id="top">
+    <div class="hero__in">
+      <div class="hero__say">
+        <h1 class="hero__title" data-html="hero.title"></h1>
+        <p class="hero__lead" data-t="hero.lead"></p>
+        <div class="hero__cta">
+          <a class="btn btn--solid btn--lg" href="#contact" data-t="hero.primary"></a>
+          <a class="btn btn--line btn--lg" href="#work" data-t="hero.secondary"></a>
+        </div>
+        <ul class="hero__list" id="heroList"></ul>
+      </div>
+
+      <figure class="proof">
+        <div class="proof__bar">
+          <span class="proof__tag" data-t="hero.proofLabel"></span>
+          <span class="proof__name" data-t="hero.proofName"></span>
+        </div>
+        <div class="proof__frame" data-ui>
+          <picture>
+            <source media="(max-width:700px)" srcset="assets/img/hero-mudeer-registry-sm.webp" width="900" height="697">
+            <img class="proof__img" src="assets/img/hero-mudeer-registry.webp" width="1400" height="900" alt="" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <figcaption class="proof__cap">
+          <span data-t="hero.proofCaption"></span>
+          <a class="link-out" href="https://almudeer-demo.vercel.app" target="_blank" rel="noopener">
+            <span data-t="hero.proofLink"></span><span class="sr-only" data-t="nav.newTab"></span>
+          </a>
+        </figcaption>
+      </figure>
     </div>
-    <canvas class="stars" id="stars" aria-hidden="true"></canvas>
-    <div class="hero__inner">
-      <p class="eyebrow hero__eyebrow" data-t="hero.eyebrow" data-reveal></p>
-      <h1 class="hero__title" id="heroTitle" data-words="hero.title"></h1>
-      <p class="hero__lead" data-t="hero.lead" data-reveal></p>
-      <div class="hero__cta" data-reveal>
-        <a class="btn btn--primary" href="#contact"><span class="btn__glow" aria-hidden="true"></span><span class="roll"><span data-t="hero.primary"></span><span data-t="hero.primary" aria-hidden="true"></span></span><svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn--ghost" href="#expertise"><span class="roll"><span data-t="hero.secondary"></span><span data-t="hero.secondary" aria-hidden="true"></span></span></a>
+  </section>
+
+  <!-- positioning: the statement, and the four build tracks on a panel beside it -->
+  <section class="sec sec--company" id="company" aria-labelledby="companyTitle">
+    <div class="wrap company">
+      <div class="company__say">
+        <h2 class="h2" id="companyTitle" data-html="company.title" data-reveal></h2>
+        <div class="company__body" id="companyBody" data-reveal></div>
+      </div>
+      <div class="company__tracks" data-reveal>
+        <ol class="tracks" id="tracks"></ol>
       </div>
     </div>
-    <div class="scrollcue" aria-hidden="true"><span data-t="hero.scroll"></span><i></i></div>
   </section>
 
-  <!-- manifesto: self-running typing sequence -->
-  <section class="manifesto" id="manifesto" aria-labelledby="mLabel">
-    <div class="manifesto__pin">
-      <p class="eyebrow" id="mLabel" data-t="manifesto.label"></p>
-      <p class="manifesto__text" id="manifestoText" data-type="manifesto.text"></p>
+  <!-- work: one published project, one program, then the site and app work -->
+  <section class="sec sec--work" id="work" aria-labelledby="workTitle">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2 class="h2" id="workTitle" data-t="work.title" data-reveal></h2>
+        <p class="sec__lead" data-t="work.lead" data-reveal></p>
+      </header>
+
+      <article class="feature" data-reveal aria-labelledby="featureName">
+        <div class="feature__text">
+          <h3 class="feature__name" id="featureName"><span data-t="work.featured.name"></span><span class="feature__ar" data-t="work.featured.arabicName" lang="ar" dir="rtl"></span></h3>
+          <p class="feature__sub" data-t="work.featured.subtitle"></p>
+          <p class="feature__body" data-t="work.featured.body"></p>
+          <p class="label" data-t="work.featured.modulesLabel"></p>
+          <ul class="modules" id="featureModules"></ul>
+          <a class="btn btn--solid feature__link" id="featureLink" href="https://almudeer-demo.vercel.app" target="_blank" rel="noopener">
+            <span data-t="work.featured.link"></span><span class="sr-only" data-t="nav.newTab"></span>
+          </a>
+        </div>
+
+        <figure class="shots" id="shotWide">
+          <div class="shots__wide">
+            <div class="shot__frame">
+              <picture>
+                <source media="(max-width:700px)" srcset="assets/img/work-mudeer-registry-sm.webp" width="900" height="888">
+                <img class="shot__img" src="assets/img/work-mudeer-registry.webp" width="1500" height="1607" alt="" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
+          <div class="shots__detail">
+            <div class="shot__frame">
+              <picture>
+                <source media="(max-width:700px)" srcset="assets/img/work-mudeer-totals-sm.webp" width="770" height="225">
+                <img class="shot__img" src="assets/img/work-mudeer-totals.webp" width="1500" height="439" alt="" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
+          <div class="shots__phone">
+            <div class="shot__frame">
+              <img class="shot__img" src="assets/img/work-mudeer-phone.webp" width="620" height="1272" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="shot__cap" data-t="work.featured.caption"></figcaption>
+        </figure>
+      </article>
+
+      <article class="second" data-reveal aria-labelledby="secondName">
+        <div class="second__text">
+          <h3 class="second__name" id="secondName"><span data-t="work.second.name"></span><span class="feature__ar" data-t="work.second.arabicName" lang="ar" dir="rtl"></span></h3>
+          <p class="feature__sub" data-t="work.second.subtitle"></p>
+          <p class="feature__body" data-t="work.second.body"></p>
+        </div>
+        <figure class="blueprint">
+          <figcaption class="blueprint__head">
+            <span class="label" data-t="work.second.figureLabel"></span>
+            <span class="blueprint__note" data-t="work.second.figureNote"></span>
+          </figcaption>
+          <dl class="blueprint__list" id="blueprintList"></dl>
+        </figure>
+      </article>
+
+      <div class="index-head">
+        <h3 class="h3" id="indexTitle" data-t="work.indexLabel" data-reveal></h3>
+      </div>
+      <ol class="index" id="workIndex" aria-labelledby="indexTitle"></ol>
     </div>
   </section>
 
-  <!-- cinematic band -->
-  <section class="band" aria-hidden="true">
-    <div class="band__img"><img src="assets/img/hero-desk.webp" alt="" width="1920" height="1080" loading="lazy"></div>
-    <div class="band__shade"></div>
-    <span class="band__cap" data-t="band.caption"></span>
-  </section>
-
-  <!-- expertise -->
-  <section class="section" id="expertise">
+  <!-- capabilities: what is inside the work -->
+  <section class="sec sec--build on-ink" id="build" aria-labelledby="buildTitle">
     <div class="wrap">
-      <p class="eyebrow" data-t="expertise.eyebrow" data-reveal></p>
-      <h2 class="h2" data-html="expertise.title" data-reveal></h2>
-      <div class="grid grid--3" id="expertiseGrid"></div>
+      <header class="sec__head sec__head--split">
+        <h2 class="h2" id="buildTitle" data-html="build.title" data-reveal></h2>
+        <p class="sec__lead" data-t="build.lead" data-reveal></p>
+      </header>
+      <div class="specs" id="specs"></div>
     </div>
   </section>
 
-  <!-- ticker -->
-  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="tickerTrack"></div></div>
-
-  <!-- why -->
-  <section class="section" id="why">
+  <!-- approach: four steps, drawn as you read them -->
+  <section class="sec sec--approach" id="approach" aria-labelledby="approachTitle">
     <div class="wrap">
-      <p class="eyebrow" data-t="why.eyebrow" data-reveal></p>
-      <h2 class="h2" data-html="why.title" data-reveal></h2>
-      <div class="grid grid--3 grid--why" id="whyGrid"></div>
+      <header class="sec__head">
+        <h2 class="h2" id="approachTitle" data-t="approach.title" data-reveal></h2>
+      </header>
+      <div class="steps-rail">
+        <span class="steps-rail__line" aria-hidden="true"><i id="stepsProgress"></i></span>
+        <ol class="steps" id="steps"></ol>
+      </div>
+      <p class="note" data-t="approach.note" data-reveal></p>
     </div>
   </section>
 
   <!-- contact -->
-  <section class="section section--cta" id="contact">
-    <div class="wrap">
-      <div class="cta" data-reveal>
-        <div class="orbs orbs--cta" aria-hidden="true"><span class="orb orb--a"></span><span class="orb orb--c"></span></div>
-        <p class="eyebrow" data-t="cta.eyebrow"></p>
-        <h2 class="h2 h2--xl" data-html="cta.title"></h2>
-        <p class="cta__text" data-t="cta.text"></p>
-        <a class="btn btn--primary btn--lg" href="mailto:info@nexgen.bh"><span class="btn__glow" aria-hidden="true"></span><span class="roll"><span data-t="cta.button"></span><span data-t="cta.button" aria-hidden="true"></span></span><svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <dl class="cta__lines">
-          <div><dt data-t="cta.phoneLabel"></dt><dd><a dir="ltr" id="phoneLink" href="tel:+97336600911"></a></dd></div>
-          <div><dt data-t="cta.emailLabel"></dt><dd><a dir="ltr" id="emailLink" href="mailto:info@nexgen.bh"></a></dd></div>
-        </dl>
+  <section class="sec sec--contact on-ink" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap contact">
+      <div class="contact__say">
+        <h2 class="h2 h2--xl" id="contactTitle" data-t="contact.title" data-reveal></h2>
+        <p class="contact__text" data-t="contact.text" data-reveal></p>
+        <a class="btn btn--solid btn--lg" id="mailBtn" href="mailto:info@nexgen.bh" data-reveal data-t="contact.button"></a>
       </div>
+      <dl class="contact__lines" data-reveal>
+        <div>
+          <dt data-t="contact.emailLabel"></dt>
+          <dd><a dir="ltr" class="contact-email" href="mailto:info@nexgen.bh"></a></dd>
+        </div>
+        <div>
+          <dt data-t="contact.phoneLabel"></dt>
+          <dd><a dir="ltr" class="contact-phone" href="tel:+97336600911"></a></dd>
+        </div>
+        <div>
+          <dt class="sr-only">Language</dt>
+          <dd class="contact__note" data-t="contact.langNote"></dd>
+        </div>
+      </dl>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <a class="nav__brand" href="#top" data-a="aria-label:nav.home"><img src="assets/img/saby-mark.png" alt="" width="32" height="32" class="nav__mark"><span class="nav__name">SABY</span></a>
-    <p data-t="footer.line"></p>
-    <p class="foot__r"><span data-t="footer.rights"></span> <a href="#top" data-t="footer.top"></a></p>
+    <a class="brand brand--foot" href="#top" data-a="aria-label:nav.home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">SABY</span>
+    </a>
+    <p class="foot__line" data-t="footer.line"></p>
+    <p class="foot__end"><span data-t="footer.rights"></span> <a href="#top" data-t="footer.top"></a></p>
   </div>
 </footer>
+
+<noscript>
+  <div class="noscript">
+    <p><strong>SABY</strong> builds management systems, websites, online stores and mobile applications, in Arabic and English.</p>
+    <p>Published project: <a href="https://almudeer-demo.vercel.app">al-Mudeer, charity association management (demo)</a>.</p>
+    <p>Email: <a href="mailto:info@nexgen.bh">info@nexgen.bh</a></p>
+    <p>Phone: <a href="tel:+97336600911">+973 3660 0911</a></p>
+  </div>
+</noscript>
 
 <script src="en-content.js"></script>
 <script src="ar-content.js"></script>
