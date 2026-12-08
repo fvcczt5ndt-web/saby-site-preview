@@ -40,8 +40,8 @@
   </a>
   <nav class="head__nav" id="navLinks" data-a="aria-label:nav.label" aria-label="Main navigation"><a href="#company">The company</a><a href="#build">Engineering</a><a href="#work">Evidence</a><a href="#contact">Contact</a></nav>
   <div class="head__end">
-    <button class="lang" id="langBtn" type="button" data-a="aria-label:nav.langAria" aria-label="Switch to Arabic"><span data-t="nav.langLabel">العربية</span></button>
-    <a class="btn btn--solid head__cta" href="#contact" data-t="nav.cta">Start a project</a>
+    <button class="ctl ctl--sm" id="langBtn" type="button" data-a="aria-label:nav.langAria" aria-label="Switch to Arabic"><span data-t="nav.langLabel">العربية</span></button>
+    <a class="ctl head__cta" href="#contact" data-t="nav.cta">Start a project</a>
     <button class="menu-btn" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-a="aria-label:nav.menu" aria-label="Open menu">
       <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
     </button>
@@ -51,7 +51,7 @@
 <div class="menu" id="menu" hidden>
   <nav class="menu__nav" id="menuLinks" data-a="aria-label:nav.label" aria-label="Main navigation"><a href="#company">The company</a><a href="#build">Engineering</a><a href="#work">Evidence</a><a href="#contact">Contact</a></nav>
   <div class="menu__end">
-    <a class="btn btn--solid" href="#contact" data-t="nav.cta">Start a project</a>
+    <a class="act act--lead" href="#contact" data-t="nav.cta">Start a project</a>
     <dl class="menu__lines">
       <div><dt data-t="contact.emailLabel">Email</dt><dd><a dir="ltr" class="menu-email" href="mailto:info@nexgen.bh">info@nexgen.bh</a></dd></div>
       <div><dt data-t="contact.phoneLabel">Phone</dt><dd><a dir="ltr" class="menu-phone" href="tel:+97336600911">+973 3660 0911</a></dd></div>
@@ -61,55 +61,68 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- the stage: the claim and the company's own stack, on one surface -->
+  <!-- the stage: the claim, the mark drawn live, and the four modes ruled
+       along the foot. nothing on this screen is drawn inside a panel. -->
   <section class="stage on-stage" id="top">
     <div class="stage__in">
 
       <div class="stage__say">
-        <h1 class="stage__title" data-html="hero.title">We engineer the layers you run on</h1>
-        <p class="stage__lead" data-t="hero.lead">One engineered core under every surface: systems, platforms, sites, stores, apps.</p>
-        <div class="stage__cta">
-          <a class="btn btn--solid btn--lg" href="#contact" data-t="hero.primary">Start a project</a>
-          <a class="btn btn--line btn--lg" href="#build" data-t="hero.secondary">See the engineering</a>
-        </div>
+        <h1 class="stage__title" data-html="hero.title">We engineer what your business runs on.</h1>
+        <p class="stage__lead" data-t="hero.lead">Systems, sites, stores and apps—built as one.</p>
+        <p class="stage__act">
+          <a class="act act--lead" href="#contact" data-t="hero.primary">Start a project</a>
+          <a class="act" href="#build" data-t="hero.secondary">See the engineering</a>
+        </p>
       </div>
 
-      <!-- the instrument. a diagram of a real system, drawn live and lit by one
-           key light; the labels below are the same diagram as plain text, so it
-           reads with scripting off and under a screen reader. -->
-      <figure class="stack" id="stack">
-        <canvas class="stack__canvas" role="img" data-a="aria-label:stack.aria" aria-label="Diagram of the SABY delivery stack: a data model at the base, rules and permissions above it, documents and reports above that, and four surfaces on top: management systems, websites, online stores and mobile applications. Fine conduits carry data from the base up to each surface."></canvas>
-        <div class="stack__labels" id="stackLabels" aria-hidden="true"><button class="tile" type="button" data-tile="0"><span class="tile__dot" aria-hidden="true"></span><span class="tile__t">Management systems</span></button><button class="tile" type="button" data-tile="1"><span class="tile__dot" aria-hidden="true"></span><span class="tile__t">Websites</span></button><button class="tile" type="button" data-tile="2"><span class="tile__dot" aria-hidden="true"></span><span class="tile__t">Online stores</span></button><button class="tile" type="button" data-tile="3"><span class="tile__dot" aria-hidden="true"></span><span class="tile__t">Mobile applications</span></button></div>
-        <figcaption class="sr-only" data-t="stack.label">The SABY stack</figcaption>
+      <!-- the instrument: the SABY mark, drawn as the four bands it is made
+           of. The rest state is written into the page, so the mark is whole
+           before any script runs and stays whole if none ever does. -->
+      <figure class="mark" id="mark">
+        <svg class="mark__svg" viewBox="-6 -6 112 112" role="img" preserveAspectRatio="xMidYMid meet"
+             data-a="aria-label:mark.aria" aria-label="The SABY mark, drawn as four bands. Each band is one mode of the work: systems, websites, stores and apps. Choosing a mode separates the bands into that mode and names what it carries.">
+          <path class="mark__sweep" data-sweep="" d=""></path>
+          <path class="mark__band" data-band="0" d="M77.41 37.8C77.63 38.4 78.38 40.2 78.75 41.43C79.12 42.66 79.41 43.93 79.61 45.2C79.82 46.47 79.94 47.77 79.99 49.06C80.03 50.34 79.98 51.65 79.86 52.93C79.73 54.21 79.52 55.49 79.23 56.75C78.94 58 78.57 59.25 78.12 60.46C77.67 61.66 77.14 62.85 76.54 63.99C75.94 65.13 75.26 66.24 74.51 67.29C73.77 68.35 72.95 69.36 72.08 70.31C71.21 71.25 69.75 72.54 69.28 72.98" stroke-width="8.6"></path>
+          <path class="mark__band" data-band="1" d="M69.28 72.98C68.76 73.36 67.25 74.58 66.16 75.27C65.08 75.97 63.94 76.6 62.77 77.14C61.61 77.69 60.4 78.17 59.17 78.56C57.94 78.96 56.68 79.27 55.42 79.51C54.15 79.74 52.86 79.89 51.57 79.96C50.28 80.03 48.98 80.01 47.7 79.91C46.41 79.81 45.13 79.63 43.87 79.37C42.6 79.1 41.35 78.75 40.13 78.33C38.92 77.91 37.72 77.4 36.57 76.82C35.42 76.25 33.78 75.2 33.22 74.87" stroke-width="8.6"></path>
+          <path class="mark__band" data-band="2" d="M22.59 62.2C22.37 61.6 21.62 59.8 21.25 58.57C20.88 57.34 20.59 56.07 20.39 54.8C20.18 53.53 20.06 52.23 20.01 50.94C19.97 49.66 20.02 48.35 20.14 47.07C20.27 45.79 20.48 44.51 20.77 43.25C21.06 42 21.43 40.75 21.88 39.54C22.33 38.34 22.86 37.15 23.46 36.01C24.06 34.87 24.74 33.76 25.49 32.71C26.23 31.65 27.05 30.64 27.92 29.69C28.79 28.75 30.25 27.46 30.72 27.02" stroke-width="8.6"></path>
+          <path class="mark__band" data-band="3" d="M30.72 27.02C31.24 26.64 32.75 25.42 33.84 24.73C34.92 24.03 36.06 23.4 37.23 22.86C38.39 22.31 39.6 21.83 40.83 21.44C42.06 21.04 43.32 20.73 44.58 20.49C45.85 20.26 47.14 20.11 48.43 20.04C49.72 19.97 51.02 19.99 52.3 20.09C53.59 20.19 54.87 20.37 56.13 20.63C57.4 20.9 58.65 21.25 59.87 21.67C61.08 22.09 62.28 22.6 63.43 23.18C64.58 23.75 66.22 24.8 66.78 25.13" stroke-width="8.6"></path>
+          <path class="mark__spine" data-spine="" d="M36.21 61.57C36.75 61.28 38.37 60.41 39.43 59.8C40.48 59.19 41.52 58.56 42.54 57.91C43.56 57.26 44.57 56.59 45.55 55.9C46.54 55.21 47.51 54.5 48.46 53.77C49.42 53.04 50.35 52.29 51.27 51.52C52.19 50.75 53.09 49.95 53.98 49.14C54.86 48.33 55.73 47.5 56.58 46.65C57.44 45.79 58.27 44.92 59.09 44.03C59.91 43.14 60.71 42.22 61.49 41.29C62.27 40.36 63.41 38.91 63.79 38.43" stroke-width="5.6"></path>
+          <circle class="mark__node" data-node="0" cx="36.21" cy="61.57" r="3.4"></circle>
+          <circle class="mark__node" data-node="1" cx="63.79" cy="38.43" r="3.4"></circle>
+        </svg>
+        <figcaption class="sr-only" data-t="mark.label">SABY capability</figcaption>
       </figure>
 
-      <!-- the legend, read from the base up: the order the work is built in -->
-      <ol class="legend" id="legend" data-a="aria-label:stack.label" aria-label="The SABY stack"><li class="legend__row"><span class="legend__t">Data model</span><span class="legend__d">Modelled records, one data layer</span></li><li class="legend__row"><span class="legend__t">Rules and permissions</span><span class="legend__d">Who may see it, who may change it</span></li><li class="legend__row"><span class="legend__t">Documents and reports</span><span class="legend__d">What the system has to produce</span></li><li class="legend__foot"><span>Built from the base up, in that order.</span><span class="legend__hint" id="stackHint"></span></li></ol>
+      <!-- the four modes: the page's only index of the work, and the
+           instrument's keyboard -->
+      <div class="modes" id="modes">
+        <div class="modes__row" id="modeRow"><button class="ctl mode" type="button" data-mode="0" aria-pressed="false" data-say="Records, permissions, documents, reports.">Systems</button><button class="ctl mode" type="button" data-mode="1" aria-pressed="false" data-say="Content, structure, a direct line to the business.">Websites</button><button class="ctl mode" type="button" data-mode="2" aria-pressed="false" data-say="Catalogue, cart, checkout, back office.">Stores</button><button class="ctl mode" type="button" data-mode="3" aria-pressed="false" data-say="The same data model, carried onto the phone.">Apps</button></div>
+        <div class="modes__text">
+          <p class="modes__say" id="modeSay" data-rest="Four modes, one engineered core.">Four modes, one engineered core.</p>
+          <p class="modes__hint" id="modeHint">Move the pointer across the mark</p>
+        </div>
+      </div>
 
     </div>
   </section>
 
-  <!-- the company: what SABY is, and what sits under each surface -->
+  <!-- the company: one statement, and the short sequence as its proof -->
   <section class="sec sec--company" id="company" aria-labelledby="companyTitle">
     <div class="wrap company">
       <div class="company__say">
         <h2 class="h2" id="companyTitle" data-html="company.title" data-reveal>The engineering under all of it</h2>
-        <div class="company__body" id="companyBody" data-reveal><p>We build the whole product: the interface people use, the data model underneath it, and the documents and reports that come out of it.</p><p>The same engineering stands behind a management system, a public site, a store and a phone app. That is what makes them one system instead of four suppliers.</p></div>
+        <div class="company__body" id="companyBody" data-reveal><p>We build the whole product: the interface, the data model under it, and the documents it has to produce. One team stands behind the system, the site, the store and the app, so they stay one system, not four suppliers.</p></div>
       </div>
       <div class="company__proof">
-        <figure class="film film--sm" data-film="surfaces" data-reveal>
-          <div class="film__frame">
-            <video class="film__video" width="1280" height="720"
-                   poster="assets/video/saby-surfaces-en.webp"
-                   muted loop playsinline preload="none"></video>
-            <button class="film__btn" type="button" hidden></button>
-          </div>
-          <p class="film__alt" data-t="company.film.fallback">A silent sequence showing one core feeding each of the four surfaces in turn.</p>
-          <figcaption class="film__cap" data-t="company.film.caption">Authored sequence, drawn from the same stack: one core feeding each surface in turn.</figcaption>
-        </figure>
-        <figure class="ledger" data-reveal>
-          <figcaption class="ledger__head" data-t="company.ledgerLabel">What sits under each surface</figcaption>
-          <dl class="ledger__list" id="ledgerList"><div class="ledger__row" data-row="0"><dt class="ledger__k">Management systems</dt><dd class="ledger__u">Records, permissions, documents and reports</dd><dd class="ledger__d">Internal systems for records, operations, finance and reporting.</dd></div><div class="ledger__row" data-row="1"><dt class="ledger__k">Websites</dt><dd class="ledger__u">Content, structure, and a direct line to the business</dd><dd class="ledger__d">Public sites that explain the business and open a direct line to it.</dd></div><div class="ledger__row" data-row="2"><dt class="ledger__k">Online stores</dt><dd class="ledger__u">Catalogue, cart, checkout, and the back office</dd><dd class="ledger__d">Catalogue, cart and checkout, with a back office the owner can run alone.</dd></div><div class="ledger__row" data-row="3"><dt class="ledger__k">Mobile applications</dt><dd class="ledger__u">The same data model as the system behind it</dd><dd class="ledger__d">Phone apps built together with the system standing behind them.</dd></div></dl>
+        <figure class="film" data-film="modes" data-reveal>
+          <video class="film__video" width="1280" height="720"
+                 poster="assets/video/saby-modes-en.webp"
+                 muted loop playsinline preload="none"></video>
+          <p class="film__alt" data-t="company.film.fallback">A silent sequence: the four bands of the SABY mark separate into each mode in turn, then return to the mark.</p>
+          <figcaption class="film__line">
+            <span class="film__cap" data-t="company.film.caption">Authored sequence: the mark, separating into each mode.</span>
+            <button class="ctl ctl--sm film__btn" type="button" hidden></button>
+          </figcaption>
         </figure>
       </div>
     </div>
@@ -118,81 +131,68 @@
   <!-- the engineering: what goes into the work -->
   <section class="sec sec--build" id="build" aria-labelledby="buildTitle">
     <div class="wrap">
-      <header class="sec__head sec__head--split">
+      <header class="sec__head">
         <h2 class="h2" id="buildTitle" data-html="build.title" data-reveal>What goes into the work</h2>
-        <p class="sec__lead" data-t="build.lead" data-reveal>The parts that decide whether a system survives its first year.</p>
       </header>
-      <div class="specs" id="specs"><div class="spec" data-reveal><h3 class="spec__t">Interface</h3><ul><li>Arabic-first, right-to-left layouts</li><li>Bilingual Arabic and English</li><li>Phone, tablet and desktop</li><li>Semantic markup, full keyboard operation</li></ul></div><div class="spec" data-reveal><h3 class="spec__t">Data</h3><ul><li>Modelled records, not scattered sheets</li><li>Excel and CSV import and export</li><li>One data layer, so hosting can move without rebuilding the screens</li></ul></div><div class="spec" data-reveal><h3 class="spec__t">Output</h3><ul><li>Official documents and letters, ready to print</li><li>Reports and summaries</li><li>Letterheads, stamps and signatures inside the document</li></ul></div><div class="spec" data-reveal><h3 class="spec__t">Operation</h3><ul><li>Roles and permissions</li><li>Deployment, handover and training on the real screens</li><li>Changes and follow-up after launch</li></ul></div></div>
+      <div class="specs" id="specs"><div class="spec" data-reveal><h3 class="spec__t">Interface</h3><ul><li>Arabic-first, right-to-left layouts</li><li>Bilingual Arabic and English</li><li>Phone, tablet and desktop</li><li>Semantic markup, full keyboard operation</li></ul></div><div class="spec" data-reveal><h3 class="spec__t">Data</h3><ul><li>Modelled records, not scattered sheets</li><li>Excel and CSV import and export</li><li>One data layer; hosting moves without rebuilding screens</li></ul></div><div class="spec" data-reveal><h3 class="spec__t">Output</h3><ul><li>Official documents and letters, ready to print</li><li>Reports and summaries</li><li>Letterheads, stamps and signatures inside the document</li></ul></div><div class="spec" data-reveal><h3 class="spec__t">Operation</h3><ul><li>Roles and permissions</li><li>Deployment, handover, training on the real screens</li><li>Changes and follow-up after launch</li></ul></div></div>
     </div>
   </section>
 
-  <!-- the authored sequence: the stack resolving, rendered with Remotion -->
+  <!-- the authored sequence, run at the width of the band it sits in -->
   <section class="sec sec--reel on-stage" id="reel" aria-labelledby="reelTitle">
-    <div class="wrap reel">
+    <div class="reel">
       <header class="reel__head">
-        <h2 class="h2" id="reelTitle" data-t="reel.title" data-reveal>The stack, resolving</h2>
-        <p class="sec__lead" data-t="reel.lead" data-reveal>A record enters at the base and leaves as the screen somebody works in.</p>
+        <h2 class="h2" id="reelTitle" data-t="reel.title" data-reveal>One system, four modes</h2>
       </header>
-      <figure class="film" data-film="stack" data-reveal>
-        <div class="film__frame">
-          <video class="film__video" width="1600" height="900"
-                 poster="assets/video/saby-stack-en.webp"
-                 muted loop playsinline preload="none"></video>
-          <button class="film__btn" type="button" hidden></button>
-        </div>
-        <p class="film__alt" data-t="reel.fallback">A silent sequence showing a record moving from the data model up through permissions and documents into the screens people work in.</p>
-        <figcaption class="film__cap" data-t="reel.caption">Authored sequence. The screens in it are captures of the published al-Mudeer demo; the rest is drawn system flow, not a client screenshot.</figcaption>
+      <figure class="film film--reel" data-film="mark" data-reveal>
+        <video class="film__video" width="1600" height="900"
+               poster="assets/video/saby-mark-en.webp"
+               muted loop playsinline preload="none"></video>
+        <p class="film__alt" data-t="reel.fallback">A silent sequence: the bands of the SABY mark separate through the four modes in turn, then resolve back into the mark.</p>
       </figure>
+      <div class="reel__line film__line">
+        <span class="film__cap" data-t="reel.caption">Authored sequence: the SABY mark, separated into the four modes and resolved again. No client screen appears in it.</span>
+        <button class="ctl ctl--sm film__btn" type="button" data-film-ctl="mark" hidden></button>
+      </div>
     </div>
   </section>
 
-  <!-- the evidence: what the stack has produced -->
+  <!-- the evidence: what the work has produced -->
   <section class="sec sec--work" id="work" aria-labelledby="workTitle">
     <div class="wrap">
       <header class="sec__head">
         <h2 class="h2" id="workTitle" data-t="work.title" data-reveal>The evidence</h2>
-        <p class="sec__lead" data-t="work.lead" data-reveal>What the stack has produced so far: a published system you can open now, a program for notary offices, and the site, store and app work that runs on the same core.</p>
       </header>
 
       <article class="feature" data-reveal aria-labelledby="featureName">
         <div class="feature__text">
           <h3 class="feature__name" id="featureName"><span data-t="work.featured.name">al-Mudeer</span><span class="feature__ar" data-t="work.featured.arabicName" lang="ar" dir="rtl">المدير الذكي</span></h3>
-          <p class="feature__sub" data-t="work.featured.subtitle">A complete management system for a charity association. Fully Arabic, built for the daily work of a small team.</p>
-          <p class="feature__body" data-t="work.featured.body">Families and beneficiaries, aid requests and disbursement, activities, the secretariat’s minutes and official letters, finance and reporting. One system, one record.</p>
+          <p class="feature__sub" data-t="work.featured.subtitle">A complete management system for a charity association, fully Arabic, built for a small team’s daily work.</p>
           <p class="label" data-t="work.featured.modulesLabel">In the system</p>
           <ul class="modules" id="featureModules"><li>Registry of beneficiary families</li><li>Aid: one-off and recurring</li><li>Activities and events</li><li>Secretariat: minutes, letters, tasks</li><li>Finance: income, expenses, reconciliation</li><li>Reports and exports</li><li>Roles and permissions</li><li>Document archive</li></ul>
-          <a class="btn btn--solid feature__link" id="featureLink" href="https://almudeer-demo.vercel.app" target="_blank" rel="noopener">
+          <a class="act act--lead feature__link" id="featureLink" href="https://almudeer-demo.vercel.app" target="_blank" rel="noopener">
             <span data-t="work.featured.link">Open the live demo</span><span class="sr-only" data-t="nav.newTab"> (opens in a new tab)</span>
           </a>
         </div>
 
         <figure class="shots" id="shotWide">
           <div class="shots__wide">
-            <div class="shot__frame">
-              <picture>
-                <source media="(max-width:700px)" srcset="assets/img/work-mudeer-registry-sm.webp" width="900" height="888">
-                <img class="shot__img" src="assets/img/work-mudeer-registry.webp" width="1500" height="1607" alt="al-Mudeer demo, registered families screen: an Arabic table listing family records with code, head of household, need category, children and totals." loading="lazy" decoding="async">
-              </picture>
-            </div>
+            <picture>
+              <source media="(max-width:700px)" srcset="assets/img/work-mudeer-registry-sm.webp" width="900" height="888">
+              <img class="shot__img" src="assets/img/work-mudeer-registry.webp" width="1500" height="1607" alt="al-Mudeer demo, registered families screen: an Arabic table listing family records with code, head of household, need category, children and totals." loading="lazy" decoding="async">
+            </picture>
           </div>
           <div class="shots__detail">
-            <div class="shot__frame">
-              <picture>
-                <source media="(max-width:700px)" srcset="assets/img/work-mudeer-totals-sm.webp" width="770" height="225">
-                <img class="shot__img" src="assets/img/work-mudeer-totals.webp" width="1500" height="439" alt="A detail of the al-Mudeer registered families screen: the four totals across the top (120 families, 591 individuals, 705 aid payments, 80,437.000 BD in all), the family-number search box and the row of need-category filters." loading="lazy" decoding="async">
-              </picture>
-            </div>
+            <picture>
+              <source media="(max-width:700px)" srcset="assets/img/work-mudeer-totals-sm.webp" width="770" height="225">
+              <img class="shot__img" src="assets/img/work-mudeer-totals.webp" width="1500" height="439" alt="A detail of the al-Mudeer registered families screen: the four totals across the top (120 families, 591 individuals, 705 aid payments, 80,437.000 BD in all), the family-number search box and the row of need-category filters." loading="lazy" decoding="async">
+            </picture>
           </div>
           <div class="shots__phone">
-            <div class="shot__frame">
-              <img class="shot__img" src="assets/img/work-mudeer-phone.webp" width="620" height="1272" alt="al-Mudeer demo on a phone: the same system laid out in a single column with the main menu stacked for touch." loading="lazy" decoding="async">
-            </div>
+            <img class="shot__img" src="assets/img/work-mudeer-phone.webp" width="620" height="1272" alt="al-Mudeer demo on a phone: the same system laid out in a single column with the main menu stacked for touch." loading="lazy" decoding="async">
           </div>
           <figcaption class="shot__cap">
-            <span data-t="work.featured.caption">Three views of the published demo: the registered families screen, the same system on a phone, and a detail of the totals and filters above the table. The data shown is sample data.</span>
-            <a class="link-out" href="https://almudeer-demo.vercel.app" target="_blank" rel="noopener">
-              <span data-t="work.featured.link">Open the live demo</span><span class="sr-only" data-t="nav.newTab"> (opens in a new tab)</span>
-            </a>
+            <span data-t="work.featured.caption">Three views of the published demo. The data shown is sample data.</span>
           </figcaption>
         </figure>
       </article>
@@ -200,8 +200,7 @@
       <article class="second" data-reveal aria-labelledby="secondName">
         <div class="second__text">
           <h3 class="second__name" id="secondName"><span data-t="work.second.name">Smart notary office</span><span class="feature__ar" data-t="work.second.arabicName" lang="ar" dir="rtl">مكاتب التوثيق الذكي</span></h3>
-          <p class="feature__sub" data-t="work.second.subtitle">A management program for notary offices: the same approach applied to documentation work.</p>
-          <p class="feature__body" data-t="work.second.body">Notary work is record work: parties, an instrument, dates, and an archive that still has to be searchable years later. The program organises that in one place and treats the printed output as part of the system rather than an afterthought.</p>
+          <p class="feature__sub" data-t="work.second.subtitle">A management program for notary offices: parties, instruments, dates, and a searchable archive.</p>
         </div>
         <figure class="blueprint">
           <figcaption class="blueprint__head">
@@ -215,7 +214,7 @@
       <div class="index-head">
         <h3 class="h3" id="indexTitle" data-t="work.indexLabel" data-reveal>Site and app work</h3>
       </div>
-      <ol class="index" id="workIndex" aria-labelledby="indexTitle"><li data-reveal><h4 class="index__t">Restaurant websites</h4><p class="index__d">Menu, branches, opening hours and ordering links. Fast on a phone, easy for the restaurant to keep current.</p></li><li data-reveal><h4 class="index__t">Service business websites</h4><p class="index__d">For clinics, offices, contractors and agencies: what you do, the proof that you do it, and a direct way to reach you.</p></li><li data-reveal><h4 class="index__t">Online stores</h4><p class="index__d">Catalogue, cart and checkout, plus the back office the owner has to live in every day.</p></li><li data-reveal><h4 class="index__t">Mobile applications</h4><p class="index__d">Apps for iOS and Android, built against the same data model as the system behind them.</p></li></ol>
+      <ol class="index" id="workIndex" aria-labelledby="indexTitle"><li data-reveal><h4 class="index__t">Restaurant websites</h4><p class="index__d">Menu, branches, hours and ordering links.</p></li><li data-reveal><h4 class="index__t">Service business websites</h4><p class="index__d">For clinics, offices, contractors and agencies.</p></li><li data-reveal><h4 class="index__t">Online stores</h4><p class="index__d">Catalogue, cart, checkout and the back office.</p></li><li data-reveal><h4 class="index__t">Mobile applications</h4><p class="index__d">iOS and Android, on the system’s own data model.</p></li></ol>
     </div>
   </section>
 
@@ -227,9 +226,8 @@
       </header>
       <div class="steps-rail">
         <span class="steps-rail__line" aria-hidden="true"><i id="stepsProgress"></i></span>
-        <ol class="steps" id="steps"><li><h3 class="steps__t">We read the work as it is</h3><p class="steps__d">Who does what, which paper moves, where the time goes, before anything is designed.</p></li><li><h3 class="steps__t">We model the records</h3><p class="steps__d">Before any screen: what a record is, what it connects to, and who is allowed to see it.</p></li><li><h3 class="steps__t">We build it to be used</h3><p class="steps__d">Screens tested against real cases, and a working version in your hands early enough to change it.</p></li><li><h3 class="steps__t">We hand it over</h3><p class="steps__d">Deployment, training on the actual screens, and a system you can move later without a rewrite.</p></li></ol>
+        <ol class="steps" id="steps"><li><h3 class="steps__t">We read the work as it is</h3><p class="steps__d">Who does what, which paper moves, where time goes.</p></li><li><h3 class="steps__t">We model the records</h3><p class="steps__d">What a record is, what it connects to, who may see it.</p></li><li><h3 class="steps__t">We build it to be used</h3><p class="steps__d">Tested on real cases, in your hands early enough to change.</p></li><li><h3 class="steps__t">We hand it over</h3><p class="steps__d">Deployment, training on the real screens, and no lock-in.</p></li></ol>
       </div>
-      <p class="note" data-t="approach.note" data-reveal>No fixed template. The weight of each step follows the size of the system.</p>
     </div>
   </section>
 
@@ -238,8 +236,8 @@
     <div class="wrap contact">
       <div class="contact__say">
         <h2 class="h2 h2--xl" id="contactTitle" data-t="contact.title" data-reveal>Tell us what the system has to do</h2>
-        <p class="contact__text" data-t="contact.text" data-reveal>Send a short description: who will use it, what it replaces, and what has to come out of it.</p>
-        <a class="btn btn--solid btn--lg" id="mailBtn" href="mailto:info@nexgen.bh" data-reveal data-t="contact.button">Email SABY</a>
+        <p class="contact__text" data-t="contact.text" data-reveal>Who will use it, what it replaces, and what has to come out of it.</p>
+        <a class="act act--lead" id="mailBtn" href="mailto:info@nexgen.bh" data-reveal data-t="contact.button">Email SABY</a>
       </div>
       <dl class="contact__lines" data-reveal>
         <div>
@@ -273,7 +271,7 @@
 
 <noscript>
   <div class="noscript">
-    <p><strong>SABY</strong> is a technology company. We engineer the whole stack: the data model underneath, the rules around it, and every surface on top, from management systems and platforms to websites, stores and mobile applications.</p>
+    <p><strong>SABY</strong> is a technology company. We engineer systems, websites, online stores and mobile applications on one data model.</p>
     <p>Published project: <a href="https://almudeer-demo.vercel.app">al-Mudeer, charity association management (demo)</a>.</p>
     <p>Email: <a href="mailto:info@nexgen.bh">info@nexgen.bh</a></p>
     <p>Phone: <a href="tel:+97336600911">+973 3660 0911</a></p>
@@ -283,6 +281,6 @@
 <script src="en-content.js"></script>
 <script src="ar-content.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/stack.js"></script>
+<script src="assets/js/mark.js"></script>
 </body>
 </html>

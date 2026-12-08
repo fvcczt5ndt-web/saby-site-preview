@@ -8,8 +8,8 @@
    The page behaviours it owns:
      1. reveal-on-first-read for each section
      2. the header's current-section rule, which tracks the real scroll position
-     3. the ledger: choosing a surface lights the row it belongs to
-     4. the project screenshot pans while its panel is on screen
+     3. the four mode controls, which the instrument reads and answers
+     4. the project capture pans while its plate is on screen
      5. the approach bar fills as the four steps are read
      6. the authored sequence: loaded on approach, paused by a real control
    Every one of them is skipped or stilled under prefers-reduced-motion. */
@@ -77,51 +77,26 @@
       }).join('') + '<a href="#approach">' + esc(t.nav.approachShort) + '</a>';
     }
 
-    /* the instrument's legend: the three layers, read from the base up */
-    var lg = $('#legend');
-    if (lg) {
-      lg.innerHTML = t.stack.layers.map(function (x) {
-        return '<li class="legend__row">' +
-               '<span class="legend__t">' + esc(x.t) + '</span>' +
-               '<span class="legend__d">' + esc(x.d) + '</span></li>';
-      }).join('') +
-      '<li class="legend__foot"><span>' + esc(t.stack.foot) + '</span>' +
-      '<span class="legend__hint" id="stackHint"></span></li>';
-    }
-
-    /* the four surfaces, as real buttons over the canvas so the diagram can be
-       reached from the keyboard and read by a screen reader */
-    var sl = $('#stackLabels');
-    if (sl) {
-      sl.removeAttribute('aria-hidden');
-      sl.innerHTML = t.stack.surfaces.map(function (x, i) {
-        return '<button class="tile" type="button" data-tile="' + i + '">' +
-               '<span class="tile__dot" aria-hidden="true"></span>' +
-               '<span class="tile__t">' + esc(x.t) + '</span></button>';
+    /* the four modes: real buttons, so the instrument is reachable from the
+       keyboard and the page says what SABY does without any script running */
+    var mr = $('#modeRow');
+    if (mr) {
+      mr.innerHTML = t.mark.modes.map(function (x, i) {
+        return '<button class="ctl mode" type="button" data-mode="' + i + '" aria-pressed="false"' +
+               ' data-say="' + esc(x.d) + '">' + esc(x.t) + '</button>';
       }).join('');
     }
+    var say = $('#modeSay');
+    if (say) { say.dataset.rest = t.mark.rest; say.textContent = t.mark.rest; }
     /* the affordance is named for the input the visitor actually has */
-    var hint = $('#stackHint');
+    var hint = $('#modeHint');
     var touch = (navigator.maxTouchPoints || 0) > 0 && !mqFine.matches;
-    if (hint) hint.textContent = touch ? t.stack.hintTouch : t.stack.hint;
+    if (hint) hint.textContent = touch ? t.mark.hintTouch : t.mark.hint;
 
-    /* company: statement, the ledger of surfaces, and the four tracks */
+    /* the company's statement */
     $('#companyBody').innerHTML = t.company.body.map(function (p) {
       return '<p>' + esc(p) + '</p>';
     }).join('');
-
-    /* one row per surface: its name, what sits under it, and what it is for.
-       the four surfaces are explained here and nowhere else on the page. */
-    var ld = $('#ledgerList');
-    if (ld) {
-      ld.innerHTML = t.company.ledger.map(function (x, i) {
-        var track = t.company.tracks[i] || {};
-        return '<div class="ledger__row" data-row="' + i + '">' +
-               '<dt class="ledger__k">' + esc(x.k) + '</dt>' +
-               '<dd class="ledger__u">' + esc(x.v) + '</dd>' +
-               '<dd class="ledger__d">' + esc(track.d || '') + '</dd></div>';
-      }).join('');
-    }
 
     /* evidence: the published project, the notary outline, the site and app index */
     var f = t.work.featured;
@@ -130,8 +105,6 @@
     }).join('');
     var fl = $('#featureLink');
     if (fl) fl.href = f.href;
-    var lo = $('.shot__cap .link-out');
-    if (lo) lo.href = f.href;
     var sw = $('.shots__wide .shot__img'); if (sw) sw.alt = f.altWide;
     var sp = $('.shots__phone .shot__img'); if (sp) sp.alt = f.altPhone;
     var sd = $('.shots__detail .shot__img'); if (sd) sd.alt = f.altDetail;
@@ -166,21 +139,20 @@
     $('#mailBtn').href = mail;
 
     syncReel();
-    wireLedger();
     stagger();
     watchReveals();
     measure();
     onScroll();
 
-    /* the instrument re-derives its light for the new reading direction */
-    var st = $('#stack');
-    if (st) st.dispatchEvent(new CustomEvent('saby:dir'));
+    /* the instrument re-reads its controls and flips for the new direction */
+    var mk = $('#mark');
+    if (mk) mk.dispatchEvent(new CustomEvent('saby:mark'));
   }
 
   /* ------------------------------------------------------- reveal on read */
   var io = null;
   function stagger() {
-    ['.index li', '.spec', '.steps li', '.ledger__row'].forEach(function (sel) {
+    ['.index li', '.spec', '.steps li'].forEach(function (sel) {
       $$(sel).forEach(function (e, i) { e.style.setProperty('--d', Math.min(i, 5) * 70 + 'ms'); });
     });
     $$('.stage__say > *').forEach(function (e, i) {
@@ -210,22 +182,6 @@
     items.forEach(function (e) { io.observe(e); });
   }
 
-  /* -------------------------------------------------------------- the ledger
-     choosing a surface marks its row. the four tracks below carry the same
-     four names, so the pairing is the explanation, not a decoration. */
-  function wireLedger() {
-    var rows = $$('.ledger__row');
-    if (!rows.length) return;
-    rows.forEach(function (row, i) {
-      row.addEventListener('pointerenter', function () {
-        rows.forEach(function (r, j) { r.classList.toggle('is-on', i === j); });
-      }, { passive: true });
-      row.addEventListener('pointerleave', function () {
-        rows.forEach(function (r) { r.classList.remove('is-on'); });
-      }, { passive: true });
-    });
-  }
-
   /* ------------------------------------------------- header + scroll state */
   var head = $('#head'), stage = $('.stage'), menu = $('#menu'), burger = $('#burger');
   var navAnchors = [], sections = [], lastY = 0, ticking = false;
@@ -242,7 +198,7 @@
       return document.getElementById(a.getAttribute('href').slice(1));
     });
     stepEls = $$('.steps li');
-    shotFrame = $('.shots__wide .shot__frame');
+    shotFrame = $('.shots__wide');
     shotImg = $('.shots__wide .shot__img');
     shotRange = 0;
     if (shotFrame && shotImg && shotImg.naturalWidth) {
@@ -316,11 +272,14 @@
      is near; the file never carries sound; a real control stops it; and under
      prefers-reduced-motion it stays a poster that never loads a video at all. */
   var films = $$('[data-film]').map(function (fig) {
+    var name = fig.dataset.film;
     return {
       fig: fig,
-      name: fig.dataset.film,
+      name: name,
       video: $('.film__video', fig),
-      btn: $('.film__btn', fig),
+      /* the control belongs to the line of type under the film, which for the
+         long sequence is outside the figure, so it is found by name */
+      btn: $('.film__btn', fig) || $('[data-film-ctl="' + name + '"]'),
       loadedFor: null,
       userPaused: false,
       near: false

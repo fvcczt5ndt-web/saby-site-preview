@@ -1,23 +1,21 @@
-/* Hallmark · shape: Instrument and ledger · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "A company's software is a stack, and SABY engineers every layer of it, from the record underneath to each surface on top." · vibe: "engineered, lit, Arabic-first, exact"
- * paper: oklch(96.2% 0.004 290) over a stage of oklch(15.5% 0.021 290) · accent: oklch(47% 0.205 292), the violet of the SABY mark, kept as the page's one saturated event · display: Readex Pro · body: IBM Plex Sans with IBM Plex Sans Arabic · hero: the company's own stack, drawn live on a dark stage with the claim set across it and the surfaces named where they sit · nav: a thin instrument bar, wordmark and four destinations, the current one carrying a rule · footer: a mast, the wordmark over the page index and the two real contact lines · imagery: the product, in three captures of the published al-Mudeer demo · signature: the SABY stack, turned by the pointer and lit from the reader's leading shoulder
+/* Hallmark · shape: Instrument and record · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "The SABY mark is a living system: its bands hold together as one company and separate into the four modes of the work." · vibe: "engineered, cardless, Arabic-first, exact"
+ * paper: oklch(96.2% 0.004 290) over a stage of oklch(15.5% 0.021 290) · accent: oklch(47% 0.205 292), the violet of the SABY mark, kept as the page's one saturated event · display: Readex Pro · body: IBM Plex Sans with IBM Plex Sans Arabic · hero: the claim set across the stage with the mark drawn live beside it and the four modes ruled along the foot · nav: a thin instrument bar, wordmark and four destinations, the current one carrying a rule · footer: a mast, the wordmark over the page index and the two real contact lines · imagery: the product, in three captures of the published al-Mudeer demo, set as plates with no frame · signature: the SABY mark, separating into each mode under the pointer
  * axes: dark/grotesk-heavy/chromatic-violet · posture: Stage · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, the stage had to carry the claim and the instrument in one screen without turning into a split; pulled the legend into the stage's lower band so the dead band the before-record flagged at 222px is now the diagram's own key */
-/* Hallmark · waive 26b · the page has four controls, the language toggle, the menu button and the two sequence controls, and none of them has a disabled state or an aria-disabled anywhere · nothing here can be switched off, so a disabled style would describe a state the page cannot reach */
-/* Hallmark · waive 39b · .tile::before draws a 44px target over a 36px control, and the four tiles are the instrument's own labels rather than marketing buttons · a label hanging off a drawn surface has to sit at the height of the surface it names, so the control reads at 36px and answers at 44px
- */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: E, the cardless pass took every frame away at once, so the evidence section had to be re-set as ruled plates and bleeding media before it read as composed rather than merely unboxed */
+/* Hallmark · waive 26b · the page's controls are links, two sequence toggles, the language toggle, the menu button and the four mode buttons, and none of them has a disabled state anywhere · nothing here can be switched off, so a disabled style would describe a state the page cannot reach */
+/* Hallmark · waive 80 · figure.mark is a live SVG of four bands and a spine, redrawn every frame from pointer position, touch drag and four pressed mode controls, and served whole for a page with no scripting · the owner's brief locks a pointer-driven instrument derived from the SABY symbol as the hero's signature, so this drawing is the thing the page is about rather than an illustration set beside the copy */
 /* Hallmark · dismissed 19 · "All rights reserved" is SABY's own copyright line, a legal notice rather than marketing copy */
+/* Hallmark · dismissed 19 · the dash in "Systems, sites, stores and apps—built as one." and in its Arabic twin is the owner's locked hero line, given verbatim in the brief; the gate is for dashes a model reaches for, not for copy that was handed over */
 /* Hallmark · dismissed render · the woff2 preload carries crossorigin, which no file:// origin can satisfy; served over http every face loads and the shots are correct */
-/* Hallmark · dropped #work, assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2 · the hero's second action now reads "See the engineering" and points at #build, which is what that line promises, and #work is still reached from the header nav and the footer index; the Arabic preload points at Readex Pro instead, because that is the display face the first screen now paints */
-/* Hallmark · dropped heroList, tracks · the hero no longer repeats the four surfaces as a list, and the tracks block merged into the ledger, so the four surfaces are explained once rather than in three places · 69 names the echo */
-/* Hallmark · dropped hero-mudeer-registry.webp · the same capture now plays inside the rendered sequence, where it is the screen the stack resolves into */
-/* Hallmark · reworded "We build the systems businesses run on" to "We engineer the layers you run on" · the owner's correction re-set SABY as a technology company rather than a product vendor */
-/* Hallmark · reworded "Software built around how the work actually runs" to "A technology company, not a catalogue of products" · the same correction, carried into the company section */
-/* Hallmark · reworded "What we have built, and what we build" to "The evidence" · the products became proof of the company's breadth rather than the page's subject */
-/* Hallmark · dropped Management systems, Websites · they were the tracks block's h3 headings, and that block merged into the ledger; both names are still on the page, as the ledger's own terms and as labels on the instrument */
+/* Hallmark · dismissed 63 · the two nodes on the instrument are the terminals of the SABY symbol itself, drawn at the ends of its spine, not status dots attached to copy */
+/* Hallmark · dropped the stack · the stacked planes, their conduits and the three-layer legend are gone with the card pass; the hero instrument is now the mark's own bands and the four modes carry the hero's only secondary copy */
+/* Hallmark · dropped the ledger, the section leads and both film captions' second halves · the four modes are explained once, on the instrument, and no section below restates them */
+/* Hallmark · reworded "We engineer the layers you run on" to "We engineer what your business runs on." · the owner's locked hero line */
 
 /* ============================================================================
    SABY site stylesheet
-   One hue (290, the mark's violet) and one light direction carry the page.
+   One hue (290, the mark's violet), one light direction, and no panels: every
+   surface on this page is ruled, set or cropped, never boxed.
    tokens.css holds every colour, face and step; nothing below invents one.
    ========================================================================== */
 @import url("./tokens.css");
@@ -51,53 +49,81 @@ body{ background:var(--color-paper); color:var(--color-ink); }
 .sr-only,.skip:not(:focus){ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .skip{ position:fixed; z-index:var(--z-modal); inset-inline-start:var(--space-md); top:var(--space-md);
   background:var(--color-accent); color:var(--color-accent-ink); padding:var(--space-sm) var(--space-md);
-  border-radius:var(--radius-card); font-weight:500; }
+  font-weight:500; }
 
 .sec{ padding-block:var(--pad-section); position:relative; }
 .sec--company{ padding-block-start:var(--section-gap-l); }
-.sec--build{ background:var(--color-paper-2); }
-.sec--approach{ border-block-start:var(--rule-hair) solid var(--color-rule); }
+.sec--build,.sec--approach{ border-block-start:var(--rule-hair) solid var(--color-rule); }
 
 .h2{ font-size:var(--text-section); font-weight:600; line-height:var(--lh-section);
   letter-spacing:var(--tracking-display); color:var(--color-ink); max-width:24ch; }
 .h2--xl{ max-width:none; }
 @media (min-width:48rem){ .h2--xl{ max-width:18ch; } }
-  .h3{ font-family:var(--font-display); font-size:var(--text-title); font-weight:500;
+.h3{ font-family:var(--font-display); font-size:var(--text-title); font-weight:500;
   line-height:var(--lh-title); letter-spacing:-0.012em; margin:0; }
 .sec__head{ margin-block-end:var(--space-3xl); }
-.sec__head--split{ display:grid; gap:var(--space-xl); align-items:end; margin-block-end:var(--space-3xl); }
-@media (min-width:60rem){ .sec__head--split{ grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); } }
-.sec__lead{ font-size:var(--text-lead); line-height:1.5; color:var(--color-ink-2); max-width:58ch; }
-.label{ font-size:var(--text-sm); color:var(--color-muted);
-  margin-block-end:var(--space-sm); }
-/* the modules label needs air above it; the blueprint's caption already has
-   the figure's own gap, so it must not get the same push */
+.label{ font-size:var(--text-sm); color:var(--color-muted); margin-block-end:var(--space-sm); }
 .feature__text .label{ margin-block-start:var(--space-xl); }
-.note{ font-size:var(--text-md); color:var(--color-ink-2); margin-block-start:var(--space-2xl); max-width:52ch; }
 .acc{ color:var(--color-accent); }
 
-/* ---------- 4. controls: one primary style, eight states ---------- */
-.btn{ display:inline-flex; align-items:center; justify-content:center; gap:var(--space-xs);
-  min-height:48px; padding:var(--space-sm) var(--space-lg); border-radius:var(--radius-card);
-  border:var(--rule-hair) solid transparent; font-family:var(--font-body); font-size:var(--text-md);
-  font-weight:500; line-height:1.2; text-decoration:none; cursor:pointer; white-space:nowrap;
-  transition:background-color var(--dur-micro) var(--ease-out),
-             color var(--dur-micro) var(--ease-out),
-             border-color var(--dur-micro) var(--ease-out),
-             translate var(--dur-micro) var(--ease-out); }
-.btn--lg{ min-height:52px; padding-inline:var(--space-xl); font-size:var(--text-lg); }
-.btn--solid{ background:var(--color-accent); color:var(--color-accent-ink); }
-.btn--solid:hover{ background:var(--color-accent-quiet); }
-.btn--solid:active{ translate:0 1px; }
-.btn--line{ border-color:var(--color-rule); color:var(--color-ink); }
-.btn--line:hover{ border-color:var(--color-ink-2); }
-.btn--line:active{ translate:0 1px; }
-.btn:disabled,.btn[aria-disabled="true"]{ opacity:.55; cursor:not-allowed; }
+/* ---------- 4. controls ----------
+   One language for everything that answers to a pointer or a key. At rest a
+   control is type on the page: no field, no border, no fill. It earns its
+   edges when it is pointed at, focused, pressed or current, and the rule it
+   grows is the same rule the header's current destination carries, so the
+   whole page agrees about what "chosen" looks like. */
+.act,.ctl{
+  position:relative; display:inline-flex; align-items:center; gap:var(--space-xs);
+  min-height:44px; padding-block:var(--space-xs); padding-inline:0;
+  background:none; border:0; color:var(--color-ink-2); cursor:pointer;
+  font-family:var(--font-body); font-size:var(--text-md); font-weight:500;
+  line-height:1.2; text-align:start; text-decoration:none;
+  transition:color var(--dur-state) ease, scale var(--dur-press) var(--ease-out); }
+.act{ font-size:var(--text-lg); color:var(--color-ink); }
+/* the field is painted behind the type and bleeds a little past it, so a
+   chosen control reads as marked rather than boxed */
+.act::before,.ctl::before{ content:""; position:absolute; z-index:-1;
+  inset:var(--space-xs) calc(var(--space-sm) * -1) var(--space-xs);
+  background:var(--field); opacity:0; transition:opacity var(--dur-state) ease; }
+/* the indicator grows from the reader's leading edge */
+.act::after,.ctl::after{ content:""; position:absolute; inset-inline-start:0;
+  inset-block-end:var(--space-2xs); block-size:2px; inline-size:100%;
+  background:currentColor; scale:0 1; transform-origin:left center;
+  transition:scale var(--dur-indicator) var(--ease-in-out),
+             background-color var(--dur-state) ease; }
+[dir="rtl"] .act::after,[dir="rtl"] .ctl::after{ transform-origin:right center; }
+/* the one primary action on the page carries its rule at rest. it is a rule,
+   not a fill: the page has no permanently filled button anywhere. */
+.act--lead{ color:var(--color-ink); }
+.act--lead::after{ background:var(--color-accent); scale:1 1; }
 
-.link-out{ color:var(--color-accent); text-decoration:underline;
-  text-decoration-thickness:1px; text-underline-offset:.18em;
-  transition:color var(--dur-micro) var(--ease-out); }
-.link-out:hover{ color:var(--color-ink); }
+.act:focus-visible,.ctl:focus-visible{ outline:2px solid var(--color-focus); outline-offset:3px; }
+.act:focus-visible::after,.ctl:focus-visible::after{ scale:1 1; }
+.act:focus-visible::before,.ctl:focus-visible::before{ opacity:1; }
+.act:active,.ctl:active{ scale:0.97; }
+.act:active::before,.ctl:active::before{ opacity:1; background:var(--field-strong); }
+.act[aria-current="true"],.ctl[aria-current="true"],.act.is-on,.ctl.is-on{ color:var(--color-ink); }
+.act.is-on::after,.ctl.is-on::after,
+.act[aria-current="true"]::after,.ctl[aria-current="true"]::after{ scale:1 1; background:var(--color-accent); }
+.act.is-on::before,.ctl.is-on::before,
+.act[aria-current="true"]::before,.ctl[aria-current="true"]::before{ opacity:1; }
+@media (hover:hover) and (pointer:fine){
+  .act:hover,.ctl:hover{ color:var(--color-ink); }
+  .act:hover::after,.ctl:hover::after{ scale:1 1; background:var(--color-accent); }
+  .act:hover::before,.ctl:hover::before{ opacity:1; }
+}
+/* a control named by an icon-free word still needs its 44px answer when the
+   type itself is shorter than that */
+.ctl--sm{ font-size:var(--text-sm); }
+
+.link-out{ position:relative; color:var(--color-ink-2); text-decoration:none;
+  transition:color var(--dur-state) ease; }
+.link-out::after{ content:""; position:absolute; inset-inline-start:0; bottom:-2px;
+  block-size:1px; inline-size:100%; background:var(--color-accent);
+  scale:1 1; transform-origin:left center; transition:scale var(--dur-indicator) var(--ease-in-out); }
+[dir="rtl"] .link-out::after{ transform-origin:right center; }
+.link-out:focus-visible{ outline:2px solid var(--color-focus); outline-offset:3px; }
+@media (hover:hover) and (pointer:fine){ .link-out:hover{ color:var(--color-ink); } }
 
 /* ---------- 5. header: a thin instrument bar ---------- */
 .head{ position:fixed; inset-inline:0; top:0; z-index:var(--z-sticky-nav);
@@ -107,14 +133,15 @@ body{ background:var(--color-paper); color:var(--color-ink); }
              translate var(--dur-short) var(--ease-out),
              border-color var(--dur-short) var(--ease-out);
   border-block-end:var(--rule-hair) solid transparent; }
-.stage ~ * .head,.head.is-solid{ background:var(--color-paper); border-block-end-color:var(--color-rule); }
+.head.is-solid{ background:var(--color-paper); border-block-end-color:var(--color-rule); }
 .head.is-up{ translate:0 calc(var(--head-h) * -1); }
 
-.brand{ display:inline-flex; align-items:center; gap:var(--space-xs); text-decoration:none;
+.brand{ display:inline-flex; align-items:center; gap:var(--space-xs); min-height:44px;
+  text-decoration:none;
   font-family:var(--font-display); font-weight:600; font-size:var(--text-lg);
   letter-spacing:-0.01em; color:var(--color-ink); }
-.brand__mark{ inline-size:22px; block-size:22px; border-radius:var(--radius-pill);
-  background:var(--color-accent);
+.brand:focus-visible{ outline:2px solid var(--color-focus); outline-offset:3px; }
+.brand__mark{ inline-size:22px; block-size:22px; background:var(--color-accent);
   -webkit-mask:url(../img/saby-symbol-mask.png) center/contain no-repeat;
   mask:url(../img/saby-symbol-mask.png) center/contain no-repeat; }
 .brand--foot{ font-size:var(--text-2xl); }
@@ -122,29 +149,34 @@ body{ background:var(--color-paper); color:var(--color-ink); }
 
 .head__nav{ display:none; gap:var(--space-lg); margin-inline-start:var(--space-2xl); }
 .head__nav a{ position:relative; text-decoration:none; font-size:var(--text-md);
-  color:var(--color-ink-2); padding-block:var(--space-xs);
-  transition:color var(--dur-micro) var(--ease-out); }
-.head__nav a:hover{ color:var(--color-ink); }
-/* the current destination carries a rule that grows from the leading edge */
-.head__nav a::after{ content:""; position:absolute; inset-inline-start:0; bottom:0;
-  block-size:1px; inline-size:100%; background:var(--color-accent);
-  scale:0 1; transform-origin:inline-start;
-  transition:scale var(--dur-short) var(--ease-out); }
+  color:var(--color-ink-2); min-height:44px; display:inline-flex; align-items:center;
+  transition:color var(--dur-state) ease; }
+.head__nav a::after{ content:""; position:absolute; inset-inline-start:0; bottom:16px;
+  block-size:2px; inline-size:100%; background:var(--color-accent);
+  scale:0 1; transform-origin:left center;
+  transition:scale var(--dur-indicator) var(--ease-in-out); }
+[dir="rtl"] .head__nav a::after{ transform-origin:right center; }
 .head__nav a[aria-current="true"]{ color:var(--color-ink); }
 .head__nav a[aria-current="true"]::after{ scale:1 1; }
-.head__end{ margin-inline-start:auto; display:flex; align-items:center; gap:var(--space-sm); }
-.lang{ background:none; border:var(--rule-hair) solid var(--color-rule); color:var(--color-ink);
-  min-height:40px; padding-inline:var(--space-md); border-radius:var(--radius-card);
-  cursor:pointer; font-size:var(--text-sm);
-  transition:border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.lang:hover{ border-color:var(--color-ink-2); }
+.head__nav a:focus-visible{ outline:2px solid var(--color-focus); outline-offset:3px; }
+.head__nav a:active{ scale:0.97; }
+@media (hover:hover) and (pointer:fine){
+  .head__nav a:hover{ color:var(--color-ink); }
+  .head__nav a:hover::after{ scale:1 1; }
+}
+.head__end{ margin-inline-start:auto; display:flex; align-items:center; gap:var(--space-lg); }
 .head__cta{ display:none; }
 @media (min-width:60rem){ .head__nav{ display:flex; } .head__cta{ display:inline-flex; } }
 
 .menu-btn{ display:inline-flex; align-items:center; justify-content:center;
-  inline-size:44px; block-size:44px; background:none; border:none; cursor:pointer; color:inherit; }
+  inline-size:44px; block-size:44px; background:none; border:none; cursor:pointer; color:inherit;
+  transition:scale var(--dur-press) var(--ease-out); }
+.menu-btn:focus-visible{ outline:2px solid var(--color-focus); outline-offset:3px; }
+.menu-btn:active{ scale:0.97; }
 .menu-btn__bars{ display:grid; gap:var(--space-2xs); inline-size:20px; }
-.menu-btn__bars i{ display:block; block-size:1.5px; background:currentColor; }
+.menu-btn__bars i{ display:block; block-size:1.5px; background:currentColor;
+  transition:background-color var(--dur-state) ease; }
+@media (hover:hover) and (pointer:fine){ .menu-btn:hover .menu-btn__bars i{ background:var(--color-accent); } }
 @media (min-width:60rem){ .menu-btn{ display:none; } }
 
 .menu{ position:fixed; inset:0; z-index:var(--z-modal);
@@ -153,140 +185,100 @@ body{ background:var(--color-paper); color:var(--color-ink); }
   display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-2xl);
   opacity:0; transition:opacity var(--dur-short) var(--ease-out); }
 .menu.is-open{ opacity:1; }
-.menu__nav{ display:grid; gap:var(--space-md); }
-.menu__nav a{ font-family:var(--font-display); font-size:var(--text-2xl); font-weight:500;
-  text-decoration:none; letter-spacing:-0.02em; }
+.menu__nav{ display:grid; gap:var(--space-xs); }
+.menu__nav a{ position:relative; font-family:var(--font-display); font-size:var(--text-2xl);
+  font-weight:500; text-decoration:none; letter-spacing:-0.02em; min-height:48px;
+  display:inline-flex; align-items:center; width:fit-content;
+  transition:color var(--dur-state) ease, scale var(--dur-press) var(--ease-out); }
+.menu__nav a::after{ content:""; position:absolute; inset-inline-start:0; bottom:6px;
+  block-size:2px; inline-size:100%; background:var(--color-accent); scale:0 1;
+  transform-origin:left center; transition:scale var(--dur-indicator) var(--ease-in-out); }
+[dir="rtl"] .menu__nav a::after{ transform-origin:right center; }
+.menu__nav a:focus-visible{ outline:2px solid var(--color-focus); outline-offset:3px; }
+.menu__nav a:focus-visible::after{ scale:1 1; }
+.menu__nav a:active{ scale:0.97; }
+@media (hover:hover) and (pointer:fine){ .menu__nav a:hover::after{ scale:1 1; } }
 .menu__lines{ margin:var(--space-xl) 0 0; display:grid; gap:var(--space-sm); font-size:var(--text-sm); }
 .menu__lines dt{ color:var(--color-muted); }
 .menu__lines dd{ margin:0; }
+.menu__lines dd a{ display:inline-flex; align-items:center; min-height:44px; }
 
-
-/* ---------- 6. the stage: claim and instrument on one surface ---------- */
+/* ---------- 6. the stage: the claim, the mark, and the four modes ----------
+   Three things on one surface and nothing drawn around any of them: the claim
+   is set, the instrument is drawn, and the modes are ruled along the foot. */
 .stage{ position:relative; isolation:isolate; overflow:clip; }
 .stage__in{ position:relative; width:100%; max-width:var(--container); margin-inline:auto;
   padding:var(--stage-top) var(--gutter) var(--stage-bot);
-  display:grid; grid-template-rows:auto 1fr; gap:var(--space-xl);
-  min-height:clamp(600px, 90svh, 880px); }
-.stage__in > .legend{ align-self:end; }
-.stage__say{ position:relative; z-index:2; max-width:min(60ch, 45%); }
+  display:grid; grid-template-rows:1fr auto; gap:var(--space-2xl);
+  min-height:clamp(580px, 88svh, 860px); }
+.stage__say{ position:relative; z-index:2; max-width:min(62ch, 50%); align-self:center; }
 .stage__title{ font-size:var(--text-display); font-weight:600; line-height:var(--lh-display);
-  letter-spacing:var(--tracking-display); color:var(--color-ink); margin:0; }
+  letter-spacing:var(--tracking-display); color:var(--color-ink); margin:0; max-width:15ch; }
 .stage__lead{ margin-block-start:var(--space-lg); font-size:var(--text-lead);
-  line-height:1.5; color:var(--color-ink-2); max-width:44ch; }
-.stage__cta{ margin-block-start:var(--space-xl); display:flex; flex-wrap:wrap; gap:var(--space-sm); }
+  line-height:1.5; color:var(--color-ink-2); max-width:40ch; }
+.stage__act{ margin-block-start:var(--space-xl); display:flex; flex-wrap:wrap;
+  gap:var(--space-sm) var(--space-2xl); }
 
-/* The instrument has its own territory. It begins below the header band and
-   on the trailing side of the type column, and bleeds past the outer gutter,
-   so no drawing of it can ever reach the navigation or the headline however
-   the box is measured. */
-.stack{ position:absolute; z-index:0; margin:0;
-  inset-block:calc(var(--head-h) + var(--space-2xl)) var(--space-2xl);
-  inset-inline:50% calc(var(--gutter) * -1); }
-.stack__canvas{ inline-size:100%; block-size:100%; display:block; }
-.stack__labels{ position:absolute; inset:0; }
-.legend__hint{ color:var(--color-ink-2); }
+/* The instrument keeps its own territory: it starts on the trailing side of
+   the type column, clears the header band, and bleeds past the outer gutter,
+   so no drawing of it can reach the navigation or the headline. */
+.mark{ position:absolute; z-index:0; margin:0; pointer-events:auto;
+  inset-block:calc(var(--head-h) + var(--space-md)) calc(var(--space-4xl) + var(--space-md));
+  inset-inline:51% calc(var(--gutter) * -2.4); }
+.mark__svg{ inline-size:100%; block-size:100%; display:block; overflow:visible; }
+.mark__band,.mark__spine,.mark__sweep{ fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.mark__band{ stroke:var(--mark-key); }
+.mark__spine{ stroke:var(--mark-key); }
+.mark__sweep{ stroke:var(--color-muted); stroke-width:1.2; opacity:.2; }
+.mark__node{ fill:var(--color-accent); }
 
-/* Each surface is a real button, so the diagram is reachable from the keyboard
-   and readable by a screen reader. Until the instrument is actually drawing,
-   the four of them are a plain list: a script that never runs must not leave
-   them stacked on one another at the origin. */
-.stack__labels{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:var(--space-2xs) var(--space-md); align-content:end; block-size:100%; }
-.tile{ position:static; display:inline-flex; align-items:center; gap:var(--space-xs);
-  min-height:32px; padding:var(--space-xs); background:none; border:none; cursor:pointer;
-  font-family:var(--font-body); font-size:var(--text-sm); color:var(--color-ink-2);
-  border-radius:var(--radius-card);
-  transition:color var(--dur-micro) var(--ease-out); }
-.tile__dot{ inline-size:5px; block-size:5px; border-radius:var(--radius-pill);
-  background:var(--color-muted); flex:none;
-  transition:background-color var(--dur-micro) var(--ease-out); }
-.tile:hover,.tile.is-on{ color:var(--color-ink); }
-.tile:hover .tile__dot,.tile.is-on .tile__dot{ background:var(--color-accent); }
-
-/* once the canvas is live, each label goes to the surface it names */
-.stack[data-live] .stack__labels{ display:block; }
-.stack[data-live] .tile{ position:absolute; top:0; left:0; white-space:nowrap; }
-.stack[data-live] .tile::before{ content:""; position:absolute; inset:-4px -6px; }
-.stack[data-live] .tile[data-side="end"]{ transform:translate(0,-50%);
-  flex-direction:row; margin-inline-start:var(--space-2xs); }
-.stack[data-live] .tile[data-side="start"]{ transform:translate(-100%,-50%);
-  flex-direction:row-reverse; margin-inline-start:calc(var(--space-2xs) * -1); }
-
-/* the legend: the three layers, read from the base up */
-.legend{ position:relative; z-index:2; list-style:none; margin:0; padding:var(--space-lg) 0 0;
+/* the four modes, ruled along the foot of the stage: the page's only index of
+   what SABY does, and the instrument's keyboard */
+.modes{ position:relative; z-index:2; align-self:end;
+  padding-block-start:var(--space-lg);
   border-block-start:var(--rule-hair) solid var(--color-rule);
   display:grid; gap:var(--space-md); }
+.modes__row{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--space-2xs) var(--space-lg); }
+.modes__say{ font-size:var(--text-md); color:var(--color-ink-2); min-height:1.6em;
+  max-width:52ch; transition:opacity var(--dur-state) ease; }
+.modes__hint{ font-size:var(--text-sm); color:var(--color-muted); }
 @media (min-width:60rem){
-  .legend{ grid-template-columns:repeat(3,minmax(0,1fr)) auto; gap:var(--space-xl);
-    align-items:start; }
+  .modes{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:start;
+    gap:var(--space-xl); }
+  .modes__row{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-lg); }
+  .modes__text{ display:grid; gap:var(--space-2xs); text-align:end; justify-items:end; }
+  [dir="rtl"] .modes__text{ text-align:start; justify-items:start; }
 }
-.legend__row{ display:grid; gap:var(--space-3xs); }
-.legend__t{ font-family:var(--font-display); font-size:var(--text-md); font-weight:500;
-  color:var(--color-ink); }
-.legend__d{ font-size:var(--text-md); color:var(--color-ink-2); }
-.legend__foot{ font-size:var(--text-sm); color:var(--color-muted); align-self:end;
-  display:grid; gap:var(--space-3xs); text-align:end; }
-[dir="rtl"] .legend__foot{ text-align:start; }
-[lang="ar"] .feature__name,[lang="ar"] .second__name,[lang="ar"] .menu__nav a,
-[lang="ar"] .spec__t,[lang="ar"] .index__t,[lang="ar"] .steps__t,[lang="ar"] .brand{
-  letter-spacing:0; }
-[lang="ar"] .feature__name,[lang="ar"] .second__name{ line-height:var(--lh-title); }
-@media (max-width:59.99rem){ .legend__foot{ text-align:start; } }
+.mode{ font-family:var(--font-display); font-size:var(--text-md); font-weight:500; }
 
-/* narrow: the instrument takes its own band under the claim, and its labels
-   stop floating over the drawing, where at this size they collide, and become
-   a plain two-column list that is still the same four buttons */
+/* narrow: the instrument takes its own band under the claim */
 @media (max-width:59.99rem){
   .stage__say{ max-width:none; }
-  .stack{ position:relative; inset:auto; block-size:auto;
-    display:grid; gap:var(--space-md); }
-  .stack__canvas{ block-size:var(--stack-h); }
-  .stack[data-live] .stack__labels{ display:grid; }
-  .stack[data-live] .tile{ position:static; translate:none !important;
-    white-space:normal; }
-  .stack[data-live] .tile[data-side="start"],
-  .stack[data-live] .tile[data-side="end"]{
-    transform:none; flex-direction:row; margin-inline:0;
-    justify-content:flex-start; text-align:start; }
-  .stage__in{ grid-template-rows:auto auto auto; min-height:0; }
+  .stage__in{ grid-template-rows:auto auto auto; min-height:0; gap:var(--space-xl); }
+  .mark{ position:relative; inset:auto; block-size:var(--mark-h);
+    margin-inline:calc(var(--gutter) * -0.5); }
+  .modes__text{ display:grid; gap:var(--space-2xs); }
 }
 
-/* ---------- 7. the company and its ledger ---------- */
+/* ---------- 7. the company: a statement and the short sequence ---------- */
 .company{ display:grid; gap:var(--space-3xl); }
 @media (min-width:64rem){
-  .company{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:var(--space-4xl); align-items:start; }
+  .company{ grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:var(--space-4xl); align-items:start; }
+  /* the sequence runs past the gutter to the edge of the measure: a plate the
+     page crops, never a panel the page frames */
+  .sec--company .wrap{ padding-inline-end:0; }
+  .company__proof .film__line{ padding-inline-end:var(--gutter); }
 }
 .company__body{ margin-block-start:var(--space-xl); display:grid; gap:var(--space-md); }
 .company__body p{ font-size:var(--text-lg); line-height:1.55; color:var(--color-ink-2); max-width:54ch; }
+.company__proof{ display:grid; gap:var(--space-md); min-width:0; }
 
-.ledger{ margin:0; }
-.ledger__head{ font-size:var(--text-sm); color:var(--color-muted);
-  padding:0 var(--space-md) var(--space-sm);
-  margin-inline:calc(var(--space-md) * -1);
-  border-block-end:var(--rule-hair) solid var(--color-ink); }
-.ledger__list{ margin:0; }
-.ledger__row{ display:grid; gap:var(--space-2xs); padding:var(--space-lg) var(--space-md);
-  margin-inline:calc(var(--space-md) * -1);
-  border-block-end:var(--rule-hair) solid var(--color-rule);
-  border-inline-start:2px solid transparent;
-  transition:background-color var(--dur-short) var(--ease-out),
-             border-inline-start-color var(--dur-short) var(--ease-out); }
-@media (min-width:48rem){
-  .ledger__row{ grid-template-columns:minmax(0,13rem) minmax(0,1fr); column-gap:var(--space-xl); }
-  .ledger__d{ grid-column:2; }
-}
-.ledger__k{ font-family:var(--font-display); font-size:var(--text-md); font-weight:500;
-  color:var(--color-ink); }
-.ledger__u{ margin:0; font-size:var(--text-md); color:var(--color-ink-2); }
-.ledger__d{ margin:0; font-size:var(--text-md); color:var(--color-ink-2); }
-.ledger__row.is-on{ background:var(--color-paper-2); border-inline-start-color:var(--color-accent); }
-
-/* ---------- 8. engineering: a specification block, not cards ---------- */
+/* ---------- 8. engineering: a specification, ruled ---------- */
 .specs{ display:grid; gap:var(--space-2xl); }
 @media (min-width:48rem){ .specs{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (min-width:72rem){ .specs{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-xl); } }
-.spec{ padding-block-start:var(--space-md);
-  border-block-start:2px solid var(--color-ink); }
+.spec{ padding-block-start:var(--space-md); border-block-start:2px solid var(--color-ink); }
 .spec__t{ font-family:var(--font-display); font-size:var(--text-title); font-weight:500;
   margin:0 0 var(--space-md); letter-spacing:-0.012em; }
 .spec ul{ list-style:none; margin:0; padding:0; display:grid; }
@@ -296,65 +288,60 @@ body{ background:var(--color-paper); color:var(--color-ink); }
 .spec li:first-child{ border-block-start:none; padding-block-start:0; }
 
 /* ---------- 9. the authored sequences ----------
-   One frame treatment for both films, lit by the same key as everything else:
-   a contact shadow under the frame, no border, no fake device chrome. taste-skill-ignore */
-.reel{ display:grid; gap:var(--space-2xl); }
-.reel__head{ display:grid; gap:var(--space-md); max-width:60ch; }
-
+   The film is the surface, not something sitting on one: no frame, no plate,
+   no rounded corner and no control floating over the picture. The sequence is
+   started and stopped from the line of type under it. */
 .film{ margin:0; display:grid; gap:var(--space-md); }
-.film__frame{ position:relative; border-radius:var(--radius-card); overflow:hidden;
-  background:var(--color-paper-2); box-shadow:var(--lift-raised); } /* taste-skill-ignore: the film is a lit object on the stage, cast by the page's single key light; without its contact shadow it is the floating UI the direction forbids */
-.film__video{ position:relative; z-index:1; inline-size:100%; block-size:auto; display:block; }
-/* the written description is served in the HTML and sits under the film, so a
-   page with no scripting still says what the sequence shows. with scripting on
-   the poster carries the frame and the description moves to assistive
-   technology, where it is painted under nothing. */
+.film__video{ inline-size:100%; block-size:auto; display:block; background:var(--color-paper-2); }
 .film__alt{ font-size:var(--text-sm); color:var(--color-muted); max-width:66ch; }
 .js .film__alt{ position:absolute; inline-size:1px; block-size:1px; padding:0;
   overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.film__btn{ position:absolute; z-index:2; inset-block-end:var(--space-md);
-  inset-inline-end:var(--space-md); min-height:40px; padding-inline:var(--space-md);
-  border-radius:var(--radius-card); border:var(--rule-hair) solid var(--color-rule);
-  background:var(--color-paper); color:var(--color-ink); cursor:pointer;
-  font-family:var(--font-body); font-size:var(--text-sm);
-  transition:border-color var(--dur-micro) var(--ease-out); }
-.film__btn:hover{ border-color:var(--color-ink-2); }
-.film__cap{ font-size:var(--text-sm); color:var(--color-muted); max-width:66ch; }
-.film--sm .film__cap{ max-width:52ch; }
+.film__line{ display:flex; flex-wrap:wrap; gap:var(--space-sm) var(--space-2xl);
+  align-items:baseline; justify-content:space-between;
+  padding-block-start:var(--space-sm);
+  border-block-start:var(--rule-hair) solid var(--color-rule); }
+.film__cap{ font-size:var(--text-sm); color:var(--color-muted); max-width:62ch; }
 
-/* the company's proof column: the short loop, then the ledger it explains */
-.company__proof{ display:grid; gap:var(--space-2xl); min-width:0; }
+/* the long sequence runs the width of the band it is in, and only stops
+   growing where the composition inside it stops being readable */
+.sec--reel{ padding-inline:0; }
+.reel{ display:grid; gap:var(--space-2xl); }
+.reel__head,.reel__line{ width:100%; max-width:var(--container); margin-inline:auto;
+  padding-inline:var(--gutter); }
+.reel__head{ display:grid; gap:var(--space-md); max-width:min(var(--container), 60ch); margin-inline:0;
+  padding-inline:max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
+.film--reel{ inline-size:100%; max-inline-size:1600px; margin-inline:auto; gap:0; }
 
 /* ---------- 10. the evidence ---------- */
 .feature{ display:grid; gap:var(--space-3xl); margin-block-end:var(--section-gap); }
 @media (min-width:64rem){
-  .feature{ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:var(--space-4xl); align-items:start; }
+  .feature{ grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:var(--space-4xl); align-items:start; }
 }
 .feature__name{ font-family:var(--font-display); font-size:var(--text-2xl); font-weight:600;
   letter-spacing:-0.02em; margin:0; display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:baseline; }
 .feature__ar{ font-size:var(--text-title); color:var(--color-muted); font-weight:500; }
 .feature__sub{ margin-block-start:var(--space-md); font-size:var(--text-lead);
   line-height:1.5; color:var(--color-ink); max-width:48ch; }
-.feature__body{ margin-block-start:var(--space-md); color:var(--color-ink-2); max-width:52ch; }
-.modules{ list-style:none; margin:0 0 var(--space-xl); padding:0;
-  display:grid; gap:0; max-width:40rem; }
+.modules{ list-style:none; margin:0 0 var(--space-xl); padding:0; display:grid; gap:0; max-width:40rem; }
 @media (min-width:36rem){ .modules{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--space-xl); } }
 .modules li{ font-size:var(--text-md); color:var(--color-ink-2); padding-block:var(--space-sm);
   border-block-start:var(--rule-hair) solid var(--color-rule); }
-.feature__link{ margin-block-start:var(--space-xs); }
 
-.shots{ margin:0; display:grid; gap:var(--space-md);
-  grid-template-columns:minmax(0,1fr) minmax(0,.46fr); align-items:start; }
-.shots__wide{ grid-column:1; grid-row:1; }
-.shots__detail{ grid-column:1; grid-row:2; }
-.shots__phone{ grid-column:2; grid-row:1 / span 2; }
-.shot__frame{ overflow:hidden; border-radius:var(--radius-card);
-  background:var(--color-paper-2); box-shadow:var(--lift-raised); } /* taste-skill-ignore: the product captures are physical plates under the same key light as the instrument, and they carry its contact shadow for the same reason */
-.shots__wide .shot__frame{ aspect-ratio:4 / 3; }
+/* the captures are plates: cropped, ruled and set next to each other, never
+   framed. the crop is what makes the screen read as larger than the page. */
+.shots{ margin:0; display:grid; gap:var(--space-md) var(--space-md);
+  grid-template-columns:minmax(0,1fr) minmax(0,.3fr); align-items:stretch; }
+.shots > *{ min-inline-size:0; min-block-size:0; }
+.shots__wide{ grid-column:1; grid-row:1; overflow:clip; aspect-ratio:16 / 10; }
+.shots__phone{ grid-column:2; grid-row:1; overflow:clip; }
+.shots__detail{ grid-column:1 / -1; grid-row:2; overflow:clip; }
 .shot__img{ inline-size:100%; display:block; }
+.shots__phone .shot__img{ block-size:100%; object-fit:cover; object-position:top center; }
 .shots__wide .shot__img{ will-change:transform; }
 .shot__cap{ grid-column:1 / -1; font-size:var(--text-sm); color:var(--color-muted);
-  display:grid; gap:var(--space-2xs); }
+  display:flex; flex-wrap:wrap; gap:var(--space-xs) var(--space-xl); align-items:baseline;
+  padding-block-start:var(--space-sm);
+  border-block-start:var(--rule-hair) solid var(--color-rule); }
 
 .second{ display:grid; gap:var(--space-3xl); margin-block-end:var(--section-gap-s); }
 @media (min-width:64rem){
@@ -379,8 +366,7 @@ body{ background:var(--color-paper); color:var(--color-ink); }
 .index-head{ margin-block-end:var(--space-sm); }
 .index{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
 @media (min-width:48rem){ .index{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--space-4xl); } }
-.index li{ padding-block:var(--space-xl);
-  border-block-start:var(--rule-hair) solid var(--color-rule); }
+.index li{ padding-block:var(--space-xl); border-block-start:var(--rule-hair) solid var(--color-rule); }
 .index__t{ font-family:var(--font-display); font-size:var(--text-title); font-weight:500;
   margin:0 0 var(--space-xs); letter-spacing:-0.012em; }
 .index__d{ font-size:var(--text-md); line-height:1.6; color:var(--color-ink-2); max-width:46ch; }
@@ -403,7 +389,7 @@ body{ background:var(--color-paper); color:var(--color-ink); }
     padding:var(--space-xl) 0 0; }
   [dir="rtl"] .steps{ padding:var(--space-xl) 0 0; }
 }
-.steps li{ opacity:.5; transition:opacity var(--dur-long) var(--ease-out); }
+.steps li{ opacity:.68; transition:opacity var(--dur-long) var(--ease-out); }
 .steps li.is-on{ opacity:1; }
 .steps__t{ font-family:var(--font-display); font-size:var(--text-title); font-weight:500;
   margin:0 0 var(--space-xs); letter-spacing:-0.012em; }
@@ -414,7 +400,7 @@ body{ background:var(--color-paper); color:var(--color-ink); }
 @media (min-width:64rem){ .contact .h2--xl{ max-width:22ch; } }
 .contact__text{ margin-block-start:var(--space-lg); font-size:var(--text-lead);
   color:var(--color-ink-2); max-width:46ch; }
-.contact__say .btn{ margin-block-start:var(--space-xl); }
+.contact__say .act{ margin-block-start:var(--space-xl); }
 .contact__lines{ margin:0; display:grid; gap:0; }
 @media (min-width:48rem){
   .contact__lines{ grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:var(--space-2xl);
@@ -425,6 +411,7 @@ body{ background:var(--color-paper); color:var(--color-ink); }
 @media (min-width:48rem){ .contact__lines > div{ border-block-start:none; } }
 .contact__lines dt{ font-size:var(--text-sm); color:var(--color-muted); }
 .contact__lines dd{ margin:0; font-size:var(--text-lg); font-family:var(--font-display); font-weight:500; }
+.contact__lines dd a{ display:inline-flex; align-items:center; min-height:44px; }
 .contact__note{ font-size:var(--text-md) !important; font-family:var(--font-body) !important;
   color:var(--color-ink-2); font-weight:400 !important; }
 
@@ -432,16 +419,43 @@ body{ background:var(--color-paper); color:var(--color-ink); }
 .foot{ padding-block:var(--space-3xl) var(--space-2xl);
   border-block-start:var(--rule-hair) solid var(--color-rule); }
 .foot__in{ display:grid; gap:var(--space-xl); }
-.foot__index{ display:flex; flex-wrap:wrap; gap:var(--space-md) var(--space-xl); }
-.foot__index a{ font-size:var(--text-md); color:var(--color-ink-2); text-decoration:none;
-  transition:color var(--dur-micro) var(--ease-out); }
-.foot__index a:hover{ color:var(--color-ink); }
+.foot__index{ display:flex; flex-wrap:wrap; gap:var(--space-xs) var(--space-xl); }
+.foot__index a{ position:relative; font-size:var(--text-md); color:var(--color-ink-2);
+  text-decoration:none; min-height:44px; display:inline-flex; align-items:center;
+  transition:color var(--dur-state) ease; }
+.foot__index a::after{ content:""; position:absolute; inset-inline-start:0; bottom:14px;
+  block-size:1px; inline-size:100%; background:var(--color-accent); scale:0 1;
+  transform-origin:left center; transition:scale var(--dur-indicator) var(--ease-in-out); }
+[dir="rtl"] .foot__index a::after{ transform-origin:right center; }
+.foot__index a:focus-visible{ outline:2px solid var(--color-focus); outline-offset:3px; }
+.foot__index a:focus-visible::after{ scale:1 1; }
+@media (hover:hover) and (pointer:fine){
+  .foot__index a:hover{ color:var(--color-ink); }
+  .foot__index a:hover::after{ scale:1 1; }
+}
 .foot__line{ font-size:var(--text-md); color:var(--color-ink-2); }
-.foot__end{ display:flex; flex-wrap:wrap; gap:var(--space-md) var(--space-xl);
-  justify-content:space-between; font-size:var(--text-sm); color:var(--color-muted);
-  padding-block-start:var(--space-lg); border-block-start:var(--rule-hair) solid var(--color-rule); }
+.foot__end{ display:flex; flex-wrap:wrap; gap:var(--space-xs) var(--space-xl);
+  justify-content:space-between; align-items:center; font-size:var(--text-sm); color:var(--color-muted);
+  padding-block-start:var(--space-sm); border-block-start:var(--rule-hair) solid var(--color-rule); }
+.foot__end a{ position:relative; display:inline-flex; align-items:center; min-height:44px;
+  text-decoration:none; transition:color var(--dur-state) ease; }
+.foot__end a::after{ content:""; position:absolute; inset-inline-start:0; bottom:10px;
+  block-size:1px; inline-size:100%; background:var(--color-accent); scale:0 1;
+  transform-origin:left center; transition:scale var(--dur-indicator) var(--ease-in-out); }
+[dir="rtl"] .foot__end a::after{ transform-origin:right center; }
+.foot__end a:focus-visible{ outline:2px solid var(--color-focus); outline-offset:3px; }
+.foot__end a:focus-visible::after{ scale:1 1; }
+@media (hover:hover) and (pointer:fine){
+  .foot__end a:hover{ color:var(--color-ink); }
+  .foot__end a:hover::after{ scale:1 1; }
+}
 
 .noscript{ padding-block:var(--space-3xl); padding-inline:max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); display:grid; gap:var(--space-md); max-width:70ch; }
+
+[lang="ar"] .feature__name,[lang="ar"] .second__name,[lang="ar"] .menu__nav a,
+[lang="ar"] .spec__t,[lang="ar"] .index__t,[lang="ar"] .steps__t,[lang="ar"] .brand,
+[lang="ar"] .mode,[lang="ar"] .stage__title{ letter-spacing:0; }
+[lang="ar"] .feature__name,[lang="ar"] .second__name{ line-height:var(--lh-title); }
 
 @media (max-width:47.99rem){
   /* a phone reads a 112px break between sections, not the desktop's 144 */
@@ -451,6 +465,7 @@ body{ background:var(--color-paper); color:var(--color-ink); }
   .sec--contact{ padding-block-end:var(--space-2xl); }
   .foot{ padding-block:var(--space-2xl) var(--space-xl); }
   .contact__lines > div{ padding-block:var(--space-md); }
+  .shots{ grid-template-columns:minmax(0,1fr) minmax(0,.38fr); gap:var(--space-xs); }
 }
 
 /* ---------- 14. motion: one reveal, visible by default without scripting ---------- */
@@ -464,5 +479,8 @@ body{ background:var(--color-paper); color:var(--color-ink); }
   .js [data-reveal]{ opacity:1; translate:0 0; transition:none; }
   .head{ transition:none; }
   .steps li{ opacity:1; transition:none; }
-  .head__nav a::after{ transition:none; }
+  .act,.ctl,.head__nav a,.menu__nav a,.foot__index a,.foot__end a,.link-out,.menu-btn{ transition:none; }
+  .act::after,.ctl::after,.head__nav a::after,.menu__nav a::after,
+  .foot__index a::after,.foot__end a::after,.link-out::after,.act::before,.ctl::before{ transition:none; }
+  .act:active,.ctl:active,.head__nav a:active,.menu__nav a:active,.menu-btn:active{ scale:1; }
 }
