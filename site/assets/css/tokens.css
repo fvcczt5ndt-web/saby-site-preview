@@ -39,34 +39,34 @@
   --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
   /* ---- colour: the read surface. stone, not cream: hue 290, chroma near zero ---- */
-  --color-paper: oklch(96.2% 0.004 290);
-  --color-paper-2: oklch(92.6% 0.006 290);
-  --color-paper-3: oklch(87.4% 0.009 290);
-  --color-ink: oklch(19% 0.024 290);
-  --color-ink-2: oklch(41% 0.020 290);
-  --color-muted: oklch(49% 0.016 290);
-  --color-rule: oklch(83% 0.010 290);
+  --color-paper: #F7F6FC;
+  --color-paper-2: #F2EDFF;
+  --color-paper-3: #D9CAFF;
+  --color-ink: #000738;
+  --color-ink-2: #2B3266;
+  --color-muted: #5B6088;
+  --color-rule: #D6D2EC;
 
   /* the one saturated event on the page, taken from the mark and lifted
      until it carries white text at 4.5:1 */
-  --color-accent: oklch(47% 0.205 292);
-  --color-accent-ink: oklch(98.5% 0.004 290);
-  --color-accent-quiet: oklch(62% 0.165 292);
-  --color-focus: oklch(47% 0.205 292);
+  --color-accent: #513de5;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-quiet: #752cfc;
+  --color-focus: #1b5abb;
   /* the restrained field a control shows when it is chosen; never a pill */
   --field: color-mix(in oklab, var(--color-accent) 11%, transparent);
   --field-strong: color-mix(in oklab, var(--color-accent) 16%, transparent);
 
   /* the stage: where the instrument is lit. same hue, lightness inverted */
-  --color-stage: oklch(15.5% 0.021 290);
-  --color-stage-2: oklch(19.5% 0.023 290);
-  --color-stage-3: oklch(25% 0.024 290);
+  --color-stage: #000738;
+  --color-stage-2: #0B1452;
+  --color-stage-3: #15206B;
 
   /* ---- the instrument's material ----
      the mark is one object at four distances: a band near the reader is drawn
      at the key colour, a band standing back falls toward the stage. */
-  --mark-key: oklch(62% 0.195 292);
-  --mark-far: oklch(33% 0.085 288);
+  --mark-key: #752cfc;
+  --mark-far: #1b3a8a;
 
   /* ---- surface and edge ----
      No panel, no plate, no frame: the page is ruled and set, never boxed. */
@@ -81,8 +81,8 @@
      Readex Pro carries Arabic and Latin in one family, so the display voice is
      the same system in both scripts rather than two faces pretending to match.
      IBM Plex Sans and IBM Plex Sans Arabic do the same for reading. */
-  --font-display: "Readex Pro", "Plex Arabic", ui-sans-serif, sans-serif;
-  --font-body: "Plex Sans", "Plex Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Readex Pro", "Plex Arabic", ui-sans-serif, sans-serif;
+  --font-body: "Inter", "Plex Sans", "Plex Arabic", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
 }
 
@@ -94,18 +94,18 @@
   --color-paper: var(--color-stage);
   --color-paper-2: var(--color-stage-2);
   --color-paper-3: var(--color-stage-3);
-  --color-ink: oklch(95.5% 0.005 290);
-  --color-ink-2: oklch(76% 0.012 290);
-  --color-muted: oklch(63% 0.016 290);
-  --color-rule: oklch(30% 0.020 290);
-  --color-accent: oklch(72% 0.165 292);
-  --color-accent-ink: oklch(15.5% 0.021 290);
-  --color-accent-quiet: oklch(66% 0.150 292);
-  --color-focus: oklch(78% 0.150 292);
+  --color-ink: #FFFFFF;
+  --color-ink-2: #D9CAFF;
+  --color-muted: #A9A6D6;
+  --color-rule: rgba(217,202,255,0.18);
+  --color-accent: #A58BFF;
+  --color-accent-ink: #000738;
+  --color-accent-quiet: #8E6BFF;
+  --color-focus: #FFDE8A;
   --field: color-mix(in oklab, var(--color-accent) 14%, transparent);
   --field-strong: color-mix(in oklab, var(--color-accent) 20%, transparent);
-  --mark-key: oklch(68% 0.185 292);
-  --mark-far: oklch(34% 0.090 288);
+  --mark-key: #A58BFF;
+  --mark-far: #3B2B8F;
 }
 
 /* the bands that actually paint themselves; the header stays transparent over
